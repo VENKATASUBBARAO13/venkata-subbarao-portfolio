@@ -34,7 +34,7 @@ export default function AnimatedCounter({
 
   return (
     <motion.span ref={ref} className={className}>
-      {decimals > 0 ? value.toFixed(decimals) : value.toString()}{suffix}
+      0{suffix}
     </motion.span>
   );
 }

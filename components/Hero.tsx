@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
 import { ArrowDown, Cloud, Download, Eye, Github, Linkedin, Mail } from "lucide-react";
 import { profile, heroTechBadges } from "@/lib/data";
 import MagneticButton from "./MagneticButton";
-import ResumeModal from "./ResumeModal";
+const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
 
 const roles = profile.roles;
 
@@ -277,7 +278,9 @@ export default function Hero() {
         <ArrowDown className="h-5 w-5" />
       </motion.div>
 
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      {resumeOpen && (
+        <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      )}
     </section>
   );
 }

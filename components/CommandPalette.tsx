@@ -7,6 +7,7 @@ import {
   Home,
   User,
   GraduationCap,
+  Briefcase,
   FolderGit2,
   Sparkles,
   Github,
@@ -18,6 +19,7 @@ import { profile } from "@/lib/data";
 const commands = [
   { label: "Go to Home", href: "#home", icon: Home },
   { label: "Go to About", href: "#about", icon: User },
+  { label: "Go to Experience", href: "#experience", icon: Briefcase },
   { label: "Go to Education", href: "#education", icon: GraduationCap },
   { label: "Go to Projects", href: "#projects", icon: FolderGit2 },
   { label: "Go to Skills", href: "#skills", icon: Sparkles },

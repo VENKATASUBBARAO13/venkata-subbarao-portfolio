@@ -73,7 +73,7 @@ export default function AwsLabs() {
                     rel="noopener noreferrer"
                     className="mt-auto inline-flex items-center gap-1 pt-5 text-xs font-medium text-primary hover:underline"
                   >
-                    View project README
+                    {lab.repoLabel ?? "View project README"}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}

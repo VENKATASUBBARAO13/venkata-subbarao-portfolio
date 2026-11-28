@@ -23,6 +23,10 @@ export const repoUrls = {
   terraformThreeTier:
     "https://github.com/VENKATASUBBARAO13/Module-Three-Tier-Terraform-Project",
   terraformPractice: "https://github.com/VENKATASUBBARAO13/Terraform-practice",
+  githubActionsDeploy:
+    "https://github.com/VENKATASUBBARAO13/aws-python-app-github-actions-deployment",
+  githubActionsTerraform:
+    "https://github.com/VENKATASUBBARAO13/github-actions-tf-testing",
   ecommerce:
     "https://github.com/VENKATASUBBARAO13/AWS_PROJECT_FLIPKART_APPLICATION_WITH_RDS",
   monitoring:
@@ -44,7 +48,7 @@ export type AwsSkillCategory = {
   emoji: string;
   title: string;
   items: SkillItem[];
-  /** Render as a full-width card (used for the longer Infrastructure as Code list). */
+  /** Render as a two-column-wide card (used for the longer Infrastructure as Code list). */
   wide?: boolean;
 };
 
@@ -166,6 +170,24 @@ export const awsSkillCategories: AwsSkillCategory[] = [
     items: [P("Amazon CloudFront")],
   },
   {
+    // Jenkins and Maven are completed skills. GitHub Actions is also shown in
+    // two repositories (see awsProjects); no repository shows Jenkins or Maven,
+    // so those two are deliberately not tagged on any project.
+    id: "cicd-devops",
+    emoji: "🔄",
+    title: "CI/CD and DevOps",
+    items: [
+      P("Jenkins"),
+      P("GitHub Actions"),
+      P("Maven"),
+      P("Docker"),
+      P("SonarQube"),
+      P("CI/CD"),
+      P("Build Automation"),
+      P("Pipeline Automation"),
+    ],
+  },
+  {
     // The command items below match the workflow documented in the
     // Module-Three-Tier-Terraform-Project README (init, fmt, validate, plan,
     // and a staged apply).
@@ -202,6 +224,8 @@ export type AwsProject = {
   highlights: string[];
   /** Infrastructure-as-Code tools confirmed by the README (shown first). */
   iac?: string[];
+  /** CI/CD tools confirmed by workflow files in the repository. */
+  cicd?: string[];
   /** AWS services confirmed by the repository README. */
   awsServices: string[];
   /** Other technologies / features confirmed by the README. */
@@ -304,6 +328,47 @@ export const awsProjects: AwsProject[] = [
     tools: ["Nginx", "Flask", "MySQL", "JavaScript"],
     status: "Completed",
     github: repoUrls.fullStack,
+  },
+  {
+    id: "aws-python-github-actions",
+    name: "AWS Python App Deployment with Terraform & GitHub Actions",
+    summary:
+      "Terraform provisions a VPC with public and private subnets, an Internet Gateway, a NAT Gateway and EC2 instances; GitHub Actions workflows then deploy a Python Flask application to EC2 in three ways — public SSH, a Bastion Host, and AWS Systems Manager.",
+    architecture:
+      "GitHub Actions → SSH | Bastion Host | SSM Run Command → EC2 (Flask + Gunicorn on port 5000)",
+    highlights: [
+      "Terraform defines the VPC, public and private subnets, Internet and NAT Gateways, route tables, security groups and EC2 instances",
+      "Terraform workflow runs fmt check, validate and plan, uploads the saved plan as an artifact, then applies it in a separate job; a separate workflow handles destroy",
+      "Three deployment workflows: public EC2 over SSH, private EC2 through a Bastion Host, and private EC2 through Systems Manager Run Command without SSH",
+      "Flask app served by Gunicorn under systemd, with a /health endpoint check after each deployment",
+      "All workflows are manually triggered (workflow_dispatch) and use a GitHub production environment; credentials are GitHub secrets — GitHub OIDC is not configured",
+    ],
+    iac: ["Terraform"],
+    cicd: ["GitHub Actions"],
+    awsServices: ["VPC", "EC2", "Systems Manager", "IAM"],
+    tools: ["Flask", "Gunicorn", "Bastion Host"],
+    status: "Completed",
+    github: repoUrls.githubActionsDeploy,
+  },
+  {
+    id: "github-actions-terraform-cicd",
+    name: "Terraform CI/CD with GitHub Actions and AWS",
+    summary:
+      "A GitHub Actions workflow that validates and plans Terraform in one job, then applies the saved plan only after manual approval through a protected production environment, provisioning an AWS VPC and subnet.",
+    architecture:
+      "workflow_dispatch → Plan job (init, validate, plan) → manual approval (production) → Apply job → AWS VPC + subnet",
+    highlights: [
+      "Separate plan and apply jobs; the apply job needs the plan job and applies the exact saved plan, passed between jobs as an artifact",
+      "A protected production environment with a required reviewer gates the apply step",
+      "VPC and subnet defined in Terraform with variable CIDR blocks and Name tags",
+      "Manually triggered; AWS credentials are repository secrets (the README recommends GitHub OIDC for production-grade use)",
+    ],
+    iac: ["Terraform"],
+    cicd: ["GitHub Actions"],
+    awsServices: ["VPC"],
+    tools: ["Approval gate"],
+    status: "Completed",
+    github: repoUrls.githubActionsTerraform,
   },
 ];
 
@@ -434,6 +499,26 @@ export const awsJourney: JourneyStep[] = [
     ],
   },
   {
+    title: "CI/CD with Jenkins, GitHub Actions & Maven",
+    demonstrated: [
+      "GitHub Actions workflows",
+      "Terraform plan/apply in GitHub Actions",
+      "Approval-gated production environment",
+      "EC2 deployment over SSH, Bastion Host and SSM",
+    ],
+    completed: [
+      "Jenkins fundamentals & CI/CD",
+      "Maven build automation",
+      "Docker containerization fundamentals",
+      "SonarQube code-quality analysis",
+      "Integrating CI/CD workflows with AWS projects",
+    ],
+    links: [
+      { label: "Terraform CI/CD with GitHub Actions", url: repoUrls.githubActionsTerraform },
+      { label: "Python App Deployment with GitHub Actions", url: repoUrls.githubActionsDeploy },
+    ],
+  },
+  {
     title: "Monitoring & Logging",
     demonstrated: [
       "CloudWatch Agent & Logs",
@@ -478,6 +563,8 @@ export type AwsLab = {
   status: SkillStatus;
   /** Link to the README that documents this practice, where one exists. */
   repoUrl?: string;
+  /** Overrides the default "View project README" link text. */
+  repoLabel?: string;
 };
 
 export const awsLabs: AwsLab[] = [
@@ -497,6 +584,38 @@ export const awsLabs: AwsLab[] = [
     ],
     status: "completed",
     repoUrl: repoUrls.terraformThreeTier,
+  },
+  {
+    service: "CI/CD Pipeline Automation with Jenkins & GitHub Actions",
+    description:
+      "Practiced CI/CD workflows using Jenkins and GitHub Actions, with Maven for Java application builds and automated pipeline execution.",
+    tags: ["Jenkins", "GitHub Actions", "Maven", "CI/CD", "Git", "GitHub"],
+    status: "practiced",
+    repoUrl: repoUrls.githubActionsTerraform,
+    repoLabel: "View GitHub Actions project",
+  },
+  {
+    service: "Docker & SonarQube — Containerization and Code Quality",
+    description:
+      "Practiced Docker fundamentals for packaging applications into containers and explored SonarQube code-quality analysis as part of a DevOps workflow.",
+    tags: ["Docker", "Containers", "Images", "SonarQube", "Static Code Analysis", "Code Quality"],
+    status: "practiced",
+  },
+  {
+    service: "Terraform CI/CD with GitHub Actions",
+    description:
+      "Built a GitHub Actions workflow that runs Terraform validate and plan, then applies the saved plan only after a required reviewer approves the protected production environment.",
+    tags: ["GitHub Actions", "Terraform", "Approval Gate", "VPC"],
+    status: "practiced",
+    repoUrl: repoUrls.githubActionsTerraform,
+  },
+  {
+    service: "EC2 deployment with GitHub Actions",
+    description:
+      "Deployed a Flask application to EC2 with GitHub Actions three ways — public SSH, a Bastion Host to a private instance, and AWS Systems Manager Run Command — each followed by a health-endpoint check.",
+    tags: ["GitHub Actions", "EC2", "Bastion Host", "Systems Manager"],
+    status: "practiced",
+    repoUrl: repoUrls.githubActionsDeploy,
   },
   {
     service: "EC2 launch & security groups",

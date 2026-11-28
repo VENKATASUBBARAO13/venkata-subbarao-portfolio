@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Experience from "@/components/Experience";
 import AwsSkills from "@/components/AwsSkills";
 import AwsJourney from "@/components/AwsJourney";
 import AwsLabs from "@/components/AwsLabs";
@@ -24,6 +25,7 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Experience />
         <AwsSkills />
         <AwsJourney />
         <AwsLabs />

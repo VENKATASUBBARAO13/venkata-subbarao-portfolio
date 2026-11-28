@@ -89,6 +89,14 @@ export default function AwsProjects() {
                     {tool}
                   </span>
                 ))}
+                {project.cicd?.map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent"
+                  >
+                    {tool}
+                  </span>
+                ))}
                 {project.awsServices.map((service) => (
                   <span
                     key={service}

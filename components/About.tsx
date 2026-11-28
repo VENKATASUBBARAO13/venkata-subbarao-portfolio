@@ -47,7 +47,7 @@ export default function About() {
               About
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-secondary dark:text-white sm:text-4xl">
-              AWS Cloud Engineer in Progress.
+              AWS Cloud & DevOps Engineer.
             </h2>
             <p className="mt-6 text-base leading-relaxed text-ink-soft dark:text-slate-400">
               {profile.summary}

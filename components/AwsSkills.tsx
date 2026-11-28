@@ -45,7 +45,7 @@ export default function AwsSkills() {
                 transition={{ duration: 0.5, delay: (i % 3) * 0.06 }}
                 whileHover={{ y: -4 }}
                 className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition-shadow hover:shadow-cardHover dark:border-slate-700 dark:bg-surface-cardDark ${
-                  cat.wide ? "sm:col-span-2 lg:col-span-3" : ""
+                  cat.wide ? "sm:col-span-2" : ""
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -60,7 +60,7 @@ export default function AwsSkills() {
 
                 <ul
                   className={`mt-4 ${
-                    cat.wide ? "grid gap-x-8 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3" : "space-y-1.5"
+                    cat.wide ? "grid gap-x-8 gap-y-1.5 sm:grid-cols-2" : "space-y-1.5"
                   }`}
                 >
                   {cat.items.map((item) => (

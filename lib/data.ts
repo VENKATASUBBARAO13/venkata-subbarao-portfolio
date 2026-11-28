@@ -16,15 +16,15 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/ventrapragada-venkata-subbarao",
   linkedinPostsUrl: "https://www.linkedin.com/in/ventrapragada-venkata-subbarao/recent-activity/all/",
   portfolioUrl: "https://venkata-subbarao-portfolio.vercel.app",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/Resume_Bunny_AWS_.pdf",
   resumeFileName: "Resume_Subbarao_AWS_.pdf",
   heroEyebrow: "2026 CSE Graduate • Open to Opportunities",
   heroDescription:
-    "I'm a 2026 Computer Science Engineering graduate with hands-on AWS cloud project experience and completed Terraform learning. I build cloud infrastructure, deploy applications, configure networking and security, monitor resources, and use Infrastructure as Code to organize reusable AWS infrastructure.",
+    "I'm a 2026 Computer Science Engineering graduate focused on AWS Cloud and DevOps. I build cloud infrastructure with AWS and Terraform, work with Docker for containerization, and practice CI/CD and code-quality workflows using Jenkins, GitHub Actions, Maven and SonarQube. I enjoy deploying applications, configuring networking and security, and monitoring systems.",
   summary:
-    "Computer Science Engineering graduate with hands-on AWS cloud project experience covering application deployment, cloud networking, monitoring, security, automation, and serverless workflows, plus completed Terraform learning. My featured projects include a modular three-tier Terraform infrastructure, a Flask and RDS e-commerce app behind HTTPS, a Prometheus and Grafana monitoring stack on EC2, automated log archival with CloudWatch, Lambda, EventBridge and S3, and a three-tier web application on load-balanced EC2 tiers. Along the way I practice Linux administration and troubleshooting.",
+    "I'm a 2026 Computer Science Engineering graduate focused on AWS Cloud and DevOps, with hands-on experience building and documenting cloud projects. My work covers AWS infrastructure, VPC networking, EC2, RDS, load balancing, Terraform-based infrastructure automation, CI/CD workflows, monitoring, and serverless operations. During my one-month AWS Cloud internship at EWB Tech Academy, I practiced VPC configuration, VPC peering, route tables, security groups, and EC2 connectivity.",
   objective:
-    "Python, Flask, Django, MySQL, REST APIs and AI/ML are my software development foundation — they help me understand the applications I deploy. I'm targeting AWS Cloud Engineer, Cloud Support Engineer, and Junior DevOps roles, and I learn by building, troubleshooting, and documenting.",
+    "My DevOps toolkit includes Linux, Docker, Jenkins, GitHub Actions, Maven, SonarQube, Terraform, Prometheus, Grafana, CloudWatch, and PagerDuty. I enjoy deploying applications, automating repeatable workflows, improving code quality, troubleshooting infrastructure, and documenting what I build. I'm seeking entry-level AWS Cloud Engineer, Cloud Support Engineer, or Junior DevOps opportunities.",
   footerQuote: "Always learning. Always building. Always improving.",
   footerTagline: "AWS Cloud Engineer | Cloud Infrastructure | Networking & Security",
   finalCtaHeading: "Let's build something in the cloud.",
@@ -37,6 +37,11 @@ export const profile = {
 export const heroTechBadges = [
   "AWS",
   "Terraform",
+  "Jenkins",
+  "GitHub Actions",
+  "Maven",
+  "Docker",
+  "SonarQube",
   "EC2",
   "S3",
   "VPC",
@@ -45,6 +50,57 @@ export const heroTechBadges = [
   "CloudWatch",
   "Lambda",
   "Linux",
+];
+
+export type ExperienceItem = {
+  id: string;
+  organization: string;
+  role: string;
+  /** Always shown as a badge so it is clear this is an internship, not employment. */
+  type: "Internship";
+  duration: string;
+  dateRange: string;
+  summary: string;
+  focusAreas: string[];
+  certificate: {
+    title: string;
+    image: string;
+    alt: string;
+    issued: string;
+    certificateId: string;
+  };
+};
+
+// Internship details come directly from the owner. The certificate image is
+// the owner's actual file (public/certificates/). Note: the certificate itself
+// reads "EWB Courses" while `organization` below is "EWB Tech Academy" as
+// supplied — confirm which name should be displayed.
+export const experience: ExperienceItem[] = [
+  {
+    id: "ewb-aws-cloud-intern",
+    organization: "EWB Tech Academy",
+    role: "AWS Cloud Intern",
+    type: "Internship",
+    duration: "1 Month",
+    dateRange: "September 2026 – October 2026",
+    summary:
+      "Completed an AWS Cloud internship with hands-on practice in AWS networking and infrastructure. Worked on VPC configuration, EC2 instances, VPC Peering, route tables, security groups, and private EC2 communication.",
+    focusAreas: [
+      "VPC configuration",
+      "EC2 instances",
+      "VPC Peering",
+      "Route tables",
+      "Security groups",
+      "Private EC2 communication",
+    ],
+    certificate: {
+      title: "Internship Completion Certificate",
+      image: "/certificates/ewb-aws-internship-completion.jpg",
+      alt: "EWB Courses Internship Completion Certificate awarded to Ventrapragada Venkata Subbarao",
+      issued: "October 24, 2026",
+      certificateId: "EWB/INT/2026/1652",
+    },
+  },
 ];
 
 export type EducationItem = {
@@ -99,7 +155,7 @@ const awsProjectCards: Project[] = awsProjects.map((p) => ({
   name: p.name,
   category: "aws",
   status: p.status,
-  stack: [...(p.iac ?? []), ...p.awsServices, ...p.tools],
+  stack: [...(p.iac ?? []), ...(p.cicd ?? []), ...p.awsServices, ...p.tools],
   summary: p.summary,
   bullets: [`Architecture: ${p.architecture}`, ...p.highlights],
   github: p.github,
@@ -168,6 +224,8 @@ export type SkillGroup = {
   featured?: boolean;
   /** Smaller, secondary styling for the supporting development groups. */
   compact?: boolean;
+  /** Span two grid columns from this breakpoint up (keeps the 3-column grid full). */
+  colSpan?: "sm" | "lg";
 };
 
 // The general "Toolkit" section (distinct from the dedicated AWS & Cloud
@@ -226,6 +284,11 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
+    label: "DevOps & CI/CD",
+    emoji: "🔄",
+    items: ["Jenkins", "GitHub Actions", "Maven", "Docker", "SonarQube", "CI/CD Pipelines", "Build Automation"],
+  },
+  {
     label: "Monitoring & Observability",
     emoji: "📈",
     items: [
@@ -249,6 +312,7 @@ export const skills: SkillGroup[] = [
     emoji: "💻",
     items: ["Python", "SQL", "MySQL", "Boto3", "Flask", "Django", "REST APIs"],
     compact: true,
+    colSpan: "lg",
   },
   {
     label: "Web Development",
@@ -261,6 +325,7 @@ export const skills: SkillGroup[] = [
     emoji: "🤖",
     items: ["PyTorch", "OpenCV", "ResNet18"],
     compact: true,
+    colSpan: "sm",
   },
 ];
 
@@ -350,6 +415,10 @@ export type FeaturedRepo = {
 const featuredRepoDescriptions: Record<string, string> = {
   "terraform-three-tier":
     "Modular Terraform infrastructure for a three-tier AWS application: networking, bastion, frontend and backend launch templates, Auto Scaling Groups, separate ALBs and a private RDS MySQL database, with dev, test and prod entry points. Includes a screenshot gallery.",
+  "aws-python-github-actions":
+    "Terraform-provisioned VPC and EC2, with GitHub Actions workflows that deploy a Flask app over SSH, through a Bastion Host, and through AWS Systems Manager.",
+  "github-actions-terraform-cicd":
+    "GitHub Actions pipeline that validates and plans Terraform, then applies the saved plan to AWS only after manual approval through a protected production environment.",
   "aws-ecommerce":
     "Flipkart-style e-commerce app on EC2 with an RDS MySQL backend, ALB + ACM HTTPS, a Route 53 custom domain and an Nginx reverse proxy. Includes step-by-step deployment docs and screenshots.",
   "aws-monitoring":
@@ -367,7 +436,7 @@ export const featuredRepos: FeaturedRepo[] = [
     name: p.github.split("/").pop() ?? p.name,
     title: p.name,
     description: featuredRepoDescriptions[p.id] ?? p.summary,
-    tags: [...(p.iac ?? []), ...p.awsServices],
+    tags: [...(p.iac ?? []), ...(p.cicd ?? []), ...p.awsServices],
     url: p.github,
   })),
   {

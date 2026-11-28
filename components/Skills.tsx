@@ -32,6 +32,8 @@ export default function Skills() {
               transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
               whileHover={{ y: -4 }}
               className={`rounded-2xl border shadow-card transition-shadow hover:shadow-cardHover ${
+                group.colSpan === "lg" ? "lg:col-span-2" : group.colSpan === "sm" ? "sm:col-span-2" : ""
+              } ${
                 group.featured
                   ? "border-primary/30 bg-gradient-to-br from-primary/5 via-white to-accent/5 p-7 shadow-glow dark:border-primary/40 dark:from-primary/10 dark:via-surface-cardDark dark:to-accent/10 lg:col-span-2"
                   : group.compact

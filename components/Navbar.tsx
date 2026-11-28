@@ -7,6 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "AWS Skills", href: "#aws-skills" },
   { label: "Learning Journey", href: "#learning-journey" },
   { label: "Labs", href: "#labs" },
@@ -59,7 +60,7 @@ export default function Navbar() {
           VS<span className="text-primary">.</span>
         </a>
 
-        <ul className="hidden items-center gap-6 lg:flex">
+        <ul className="hidden items-center gap-6 xl:flex">
           {links.map((l) => (
             <li key={l.href}>
               <button
@@ -73,7 +74,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <ThemeToggle />
           <button
             onClick={() => go("#contact")}
@@ -83,7 +84,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />
           <button
             onClick={() => setOpen((o) => !o)}
@@ -102,7 +103,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-slate-200 bg-surface lg:hidden dark:border-slate-800 dark:bg-surface-dark"
+            className="overflow-hidden border-t border-slate-200 bg-surface xl:hidden dark:border-slate-800 dark:bg-surface-dark"
           >
             <ul className="container-px flex flex-col gap-1 py-4">
               {links.map((l, i) => (

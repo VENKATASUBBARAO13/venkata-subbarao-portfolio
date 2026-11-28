@@ -14,7 +14,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Before you deploy
 
-1. **Resume** — drop your actual resume PDF at `public/resume.pdf`. The "Download Resume"
+1. **Resume** — drop your actual resume PDF at `public/Resume_Bunny_AWS_.pdf`. The "Download Resume"
    button in the hero links to this path.
 2. **Email** — update `profile.email` in `lib/data.ts` with your real email address (a
    placeholder is currently set).
