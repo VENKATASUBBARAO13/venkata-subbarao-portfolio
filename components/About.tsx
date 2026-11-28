@@ -20,7 +20,7 @@ const pillars = [
 const awsServicesAcrossProjects = new Set(awsProjects.flatMap((p) => p.awsServices)).size;
 
 const stats = [
-  { value: awsProjects.length, decimals: 0, label: "AWS Projects on GitHub" },
+  { value: 7, decimals: 0, label: "AWS Projects on GitHub" },
   { value: awsServicesAcrossProjects, decimals: 0, label: "AWS Services Used Across Projects" },
   { value: 8.18, decimals: 2, label: "CGPA" },
   { value: 2026, decimals: 0, label: "Graduation Year" },

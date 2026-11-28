@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function AnimatedCounter({
   value,
@@ -16,17 +16,23 @@ export default function AnimatedCounter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, { damping: 30, stiffness: 90 });
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const springValue = useSpring(motionValue, {
+    damping: 30,
+    stiffness: 90,
+  });
 
   useEffect(() => {
-    if (inView) motionValue.set(value);
-  }, [inView, motionValue, value]);
+    motionValue.set(value);
+  }, [motionValue, value]);
 
   useEffect(() => {
     return springValue.on("change", (latest) => {
       if (ref.current) {
-        const formatted = decimals > 0 ? latest.toFixed(decimals) : Math.floor(latest).toString();
+        const formatted =
+          decimals > 0
+            ? latest.toFixed(decimals)
+            : Math.floor(latest).toString();
+
         ref.current.textContent = formatted + suffix;
       }
     });
