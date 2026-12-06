@@ -2,7 +2,7 @@
 
 Personal portfolio showcasing hands-on AWS infrastructure, Terraform, CI/CD, and cloud monitoring projects. The site also documents my AWS labs, experience, education, and certifications.
 
-[Live Portfolio](https://venkata-subbarao-portfolio.vercel.app) · [Resume](https://venkata-subbarao-portfolio.vercel.app/Resume_Bunny_AWS_.pdf) · [LinkedIn](https://www.linkedin.com/in/ventrapragada-venkata-subbarao/)
+[Live Portfolio](https://www.venkatasubbarao.online/) · [Resume](https://www.venkatasubbarao.online/Resume_Bunny_AWS_.pdf) · [LinkedIn](https://www.linkedin.com/in/ventrapragada-venkata-subbarao/)
 
 ## Featured work
 
