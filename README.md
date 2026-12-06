@@ -1,97 +1,56 @@
-# Ventrapragada Venkata Subbarao — Portfolio
+# Ventrapragada Venkata Subbarao | Cloud & DevOps Portfolio
 
-A premium, animated developer portfolio built with Next.js 14 (App Router), TypeScript,
-Tailwind CSS, and Framer Motion.
+Personal portfolio showcasing hands-on AWS infrastructure, Terraform, CI/CD, and cloud monitoring projects. The site also documents my AWS labs, experience, education, and certifications.
 
-## Getting started
+[Live Portfolio](https://venkata-subbarao-portfolio.vercel.app) · [Resume](https://venkata-subbarao-portfolio.vercel.app/Resume_Bunny_AWS_.pdf) · [LinkedIn](https://www.linkedin.com/in/ventrapragada-venkata-subbarao/)
+
+## Featured work
+
+| Project | Focus |
+| --- | --- |
+| Modular Three-Tier AWS Infrastructure with Terraform | Reusable Terraform modules for AWS infrastructure |
+| AWS E-Commerce Application Deployment | Application deployment, load balancing, and scaling on AWS |
+| AWS EC2 Monitoring & Alerting | Instance metrics, dashboards, and alerts |
+| Terraform CI/CD with GitHub Actions and AWS | Automated Terraform workflows for AWS infrastructure |
+
+## Portfolio features
+
+- Project and AWS lab sections with links to source repositories
+- In-browser resume preview and PDF download
+- Light and dark themes, reduced-motion support, and keyboard navigation with `Cmd+K` or `Ctrl+K`
+
+## Tech stack
+
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Framer Motion, and React-PDF. Hosted on Vercel.
+
+## Run locally
+
+With Node.js and npm installed, run:
 
 ```bash
-npm install
+git clone https://github.com/VENKATASUBBARAO13/venkata-subbarao-portfolio.git
+cd venkata-subbarao-portfolio
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Before you deploy
-
-1. **Resume** — drop your actual resume PDF at `public/Resume_Bunny_AWS_.pdf`. The "Download Resume"
-   button in the hero links to this path.
-2. **Email** — update `profile.email` in `lib/data.ts` with your real email address (a
-   placeholder is currently set).
-3. **Content** — all copy (bio, projects, education, skills, achievements) lives in one
-   place: `lib/data.ts`. Edit it there and every section updates automatically.
-4. **GitHub stats** — the GitHub section pulls live stat cards from
-   `github-readme-stats.vercel.app` for the username `VENKATASUBBARAO13`. If you fork
-   this for someone else, update the `username` constant in `components/GithubStats.tsx`.
-5. **Favicon / OG image** — add `app/icon.png` and an Open Graph image if you want richer
-   link previews; Next.js will pick them up automatically.
-
-## Project structure
-
-```
-app/
-  layout.tsx          Root layout: fonts, metadata, theme provider, global chrome
-  page.tsx            Assembles all sections in order
-  globals.css         Design tokens, custom scrollbar, grid background, utilities
-components/
-  Navbar.tsx           Sticky nav with animated mobile menu
-  Hero.tsx             Typing effect, floating blobs, magnetic CTAs
-  About.tsx            Summary + animated stat counters
-  EducationTimeline.tsx  Scroll-linked animated timeline (education)
-  ProjectsTimeline.tsx   Scroll-linked animated timeline (projects)
-  TimelineSpine.tsx    Shared scroll-progress spine used by both timelines
-  Skills.tsx           Grouped animated skill bars
-  Achievements.tsx     Certification cards
-  GithubStats.tsx      Live GitHub stat cards + profile links
-  Contact.tsx          Contact form (opens the visitor's email client) + copy-email
-  Footer.tsx           Minimal footer with social icons
-  CommandPalette.tsx   ⌘K / Ctrl+K quick navigation
-  ScrollProgress.tsx   Top-of-page scroll progress bar
-  CursorGlow.tsx       Soft mouse-follower glow (desktop, motion-safe only)
-  BackToTop.tsx        Floating back-to-top button
-  ThemeToggle.tsx      Light/dark toggle
-  LoadingScreen.tsx    Brief entrance loading screen
-  MagneticButton.tsx   Reusable magnetic-hover button with ripple
-  AnimatedCounter.tsx  Spring-driven number counter
-lib/
-  data.ts              Single source of truth for all portfolio content
-  utils.ts             cn() className helper
-```
-
-## Design system
-
-| Token | Value |
-|---|---|
-| Primary | `#2563EB` |
-| Secondary | `#0F172A` |
-| Accent | `#06B6D4` |
-| Background | `#F8FAFC` |
-| Display font | Space Grotesk |
-| Body font | Inter |
-| Mono font | JetBrains Mono |
-
-Dark mode is supported throughout via Tailwind's `class` strategy and `next-themes`.
-All motion respects `prefers-reduced-motion`.
-
-## Deployment (Vercel)
-
-1. Push this project to a GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Vercel auto-detects Next.js — no configuration needed. Click **Deploy**.
-4. Every push to `main` redeploys automatically.
-
-Alternatively, from the CLI:
-
-```bash
-npm install -g vercel
-vercel
-```
-
-## Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the local dev server |
-| `npm run build` | Production build |
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
+
+## Content and assets
+
+| Path | Contents |
+| --- | --- |
+| [`app/`](app/) | App Router pages, layout, global styles, and API routes |
+| [`components/`](components/) | Portfolio sections and shared UI |
+| [`lib/data.ts`](lib/data.ts) | Profile, experience, education, and certifications |
+| [`lib/aws-data.ts`](lib/aws-data.ts) | AWS projects, labs, and skills |
+| [`public/`](public/) | Resume PDF, images, and certificate assets |
+
+To publish a new resume, replace [`public/Resume_Bunny_AWS_.pdf`](public/Resume_Bunny_AWS_.pdf) at the same path. The download filename is set by `profile.resumeFileName` in [`lib/data.ts`](lib/data.ts).
