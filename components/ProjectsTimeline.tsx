@@ -1,8 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, ExternalLink, Github, Rocket } from "lucide-react";
+import { ExternalLink, Github, Rocket } from "lucide-react";
 import { projects } from "@/lib/data";
+import { repoUrls } from "@/lib/aws-data";
+import TechIcon from "./TechIcon";
+import LearningResources from "./LearningResources";
 import TimelineSpine from "./TimelineSpine";
 
 export default function ProjectsTimeline() {
@@ -20,10 +23,10 @@ export default function ProjectsTimeline() {
             Selected Work
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-secondary dark:text-white sm:text-4xl">
-            🛠 Selected Projects
+            ☁️ AWS Cloud & DevOps Projects
           </h2>
           <p className="mt-4 text-sm text-ink-soft dark:text-slate-400">
-            AWS infrastructure, deployment, monitoring and automation projects first — then the earlier software projects that built my engineering foundation.
+            Hands-on projects in cloud infrastructure, Kubernetes, GitOps, CI/CD automation, containerization and observability.
           </p>
         </motion.div>
 
@@ -31,24 +34,8 @@ export default function ProjectsTimeline() {
           <TimelineSpine>
             <div className="space-y-14">
               {projects.map((project, i) => {
-                const prev = projects[i - 1];
-                const isFirstSoftware =
-                  project.category === "software" && (!prev || prev.category === "aws");
-
                 return (
                   <div key={project.id}>
-                    {isFirstSoftware && (
-                      <motion.p
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-60px" }}
-                        transition={{ duration: 0.4 }}
-                        className="relative mb-10 pl-12 text-sm font-semibold uppercase tracking-widest text-ink-faint"
-                      >
-                        💻 Other Projects
-                      </motion.p>
-                    )}
-
                     <motion.div
                       initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -58,27 +45,39 @@ export default function ProjectsTimeline() {
                       className="relative pl-12"
                     >
                       <span
-                        className={`absolute left-0 top-1 z-10 flex h-8 w-8 items-center justify-center rounded-full border-4 border-surface text-white shadow-glow dark:border-surface-dark ${
-                          project.category === "aws"
-                            ? "bg-secondary dark:bg-primary"
-                            : "bg-slate-400 dark:bg-slate-600"
-                        }`}
+                        className="absolute left-0 top-1 z-10 flex h-8 w-8 items-center justify-center rounded-full border-4 border-surface bg-secondary text-white shadow-glow dark:border-surface-dark dark:bg-primary"
                       >
-                        {project.category === "aws" ? (
-                          <Rocket className="h-3.5 w-3.5" />
-                        ) : (
-                          <Code2 className="h-3.5 w-3.5" />
-                        )}
+                        <Rocket className="h-3.5 w-3.5" />
                       </span>
 
-                      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-shadow hover:shadow-cardHover dark:border-slate-700 dark:bg-surface-cardDark">
-                        <div className="relative flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-secondary to-primary/80">
-                          <div className="bg-grid absolute inset-0 opacity-30" />
-                          <p className="relative z-10 px-6 text-center font-display text-xl font-semibold text-white">
-                            {project.name}
-                          </p>
+                      <div className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-shadow hover:shadow-cardHover dark:border-slate-700 dark:bg-surface-cardDark">
+                        <div
+                          className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-secondary to-primary/80 ${
+                            project.image ? "h-52 sm:h-60" : "h-44"
+                          }`}
+                        >
+                          {project.image ? (
+                            <>
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={project.image.src}
+                                alt={project.image.alt}
+                                loading="lazy"
+                                decoding="async"
+                                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-secondary/10 to-transparent" />
+                            </>
+                          ) : (
+                            <>
+                              <div className="bg-grid absolute inset-0 opacity-30" />
+                              <p className="relative z-10 px-6 text-center font-display text-xl font-semibold text-white">
+                                {project.name}
+                              </p>
+                            </>
+                          )}
                           <span className="absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-                            {project.category === "aws" ? "☁️ AWS Project" : "💻 Software Project"}
+                            ☁️ AWS Project
                           </span>
                           {project.featured && (
                             <span className="absolute right-4 top-4 rounded-full bg-aws/90 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
@@ -127,8 +126,9 @@ export default function ProjectsTimeline() {
                               <motion.span
                                 key={tech}
                                 whileHover={{ y: -2, scale: 1.04 }}
-                                className="rounded-full border border-slate-200 bg-surface px-3 py-1 text-xs font-medium text-ink-soft dark:border-slate-700 dark:bg-surface-dark dark:text-slate-300"
+                                className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-surface px-3 py-1 text-xs font-medium text-ink-soft dark:border-slate-700 dark:bg-surface-dark dark:text-slate-300"
                               >
+                                <TechIcon name={tech} />
                                 {tech}
                               </motion.span>
                             ))}
@@ -168,6 +168,29 @@ export default function ProjectsTimeline() {
               })}
             </div>
           </TimelineSpine>
+
+          <div className="mt-14">
+            <LearningResources />
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5 }}
+            className="mt-14 flex justify-center"
+          >
+            <a
+              href={repoUrls.allRepositories}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-medium text-white shadow-glow transition-colors hover:bg-primary dark:bg-primary dark:hover:bg-primary-light"
+            >
+              <Github className="h-4 w-4" />
+              View All Projects on GitHub
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </motion.div>
         </div>
       </div>
     </section>

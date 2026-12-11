@@ -5,7 +5,6 @@ import Experience from "@/components/Experience";
 import AwsSkills from "@/components/AwsSkills";
 import AwsJourney from "@/components/AwsJourney";
 import AwsLabs from "@/components/AwsLabs";
-import AwsProjects from "@/components/AwsProjects";
 import EducationTimeline from "@/components/EducationTimeline";
 import ProjectsTimeline from "@/components/ProjectsTimeline";
 import Skills from "@/components/Skills";
@@ -29,7 +28,6 @@ export default function Home() {
         <AwsSkills />
         <AwsJourney />
         <AwsLabs />
-        <AwsProjects />
         <EducationTimeline />
         <ProjectsTimeline />
         <Skills />

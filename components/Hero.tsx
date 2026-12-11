@@ -5,8 +5,19 @@ import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import { ArrowDown, Cloud, Download, Eye, Github, Linkedin, Mail } from "lucide-react";
 import { profile, heroTechBadges } from "@/lib/data";
+import TechIcon from "./TechIcon";
 import MagneticButton from "./MagneticButton";
 const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
+
+const devopsCard: [string, string | string[]][] = [
+  ["profile", "AWS Cloud & DevOps Engineer"],
+  ["focus", ["AWS Cloud", "DevOps", "Infrastructure as Code"]],
+  ["aws", ["EC2", "S3", "VPC", "IAM", "RDS", "ALB"]],
+  ["devops", ["Terraform", "Docker", "Kubernetes", "Jenkins", "GitHub Actions", "SonarQube", "Maven"]],
+  ["workflow", ["Build Automation", "Code Quality", "CI/CD", "Deployment"]],
+  ["foundation", ["Linux", "Git", "Networking"]],
+  ["goal", "AWS Cloud & DevOps Engineer"],
+];
 
 const roles = profile.roles;
 
@@ -98,7 +109,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="mt-6 h-8 font-mono text-lg text-primary sm:text-xl"
+            className="mt-6 min-h-[3.5rem] break-words font-mono text-lg text-primary sm:h-8 sm:min-h-0 sm:text-xl"
           >
             <span>{typed}</span>
             <span className="ml-0.5 inline-block h-5 w-[2px] translate-y-0.5 bg-primary animate-blink" />
@@ -131,8 +142,9 @@ export default function Hero() {
                 }}
                 transition={{ duration: 0.4 }}
                 whileHover={{ y: -2, scale: 1.05 }}
-                className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary"
+                className="flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary"
               >
+                <TechIcon name={badge} />
                 {badge}
               </motion.span>
             ))}
@@ -230,7 +242,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative mx-auto hidden aspect-square w-full max-w-sm lg:block"
+          className="relative mx-auto hidden aspect-square w-full max-w-md lg:block"
         >
           <div className="absolute inset-0 rounded-[2rem] border border-slate-200 bg-white/70 shadow-card backdrop-blur-md dark:border-slate-700 dark:bg-surface-cardDark/70" />
           <div className="relative flex h-full flex-col justify-between p-7 font-mono text-xs text-ink-soft dark:text-slate-400">
@@ -238,32 +250,47 @@ export default function Hero() {
               <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
               <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
               <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-              <span className="ml-2 text-ink-faint">cloud_engineer.py</span>
+              <span className="ml-2 text-ink-faint">cloud_devops.sh</span>
             </div>
-            <div className="space-y-1.5 leading-6">
-              <p>
-                <span className="text-primary">class</span> CloudEngineer:
+            <div className="leading-6">
+              <p className="text-ink-faint">
+                <span className="text-aws">$</span> cat profile.yaml
               </p>
-              <p
-                className="break-words"
-                style={{ paddingLeft: "2.5rem", textIndent: "-1.5rem" }}
-              >
-                focus = [&quot;AWS&quot;, &quot;Cloud&quot;,
-                &quot;Infrastructure&nbsp;as&nbsp;Code&quot;]
+              {devopsCard.map(([key, value], i) => (
+                <motion.p
+                  key={key}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35, delay: 0.5 + i * 0.08 }}
+                  className="break-words"
+                  style={{ paddingLeft: "1.5rem", textIndent: "-1.5rem" }}
+                >
+                  <span className="text-primary">{key}</span>
+                  <span className="text-ink-faint">: </span>
+                  {Array.isArray(value) ? (
+                    <>
+                      <span className="text-ink-faint">[</span>
+                      {value.map((v, j) => (
+                        <span key={v}>
+                          <span className="text-accent">{v}</span>
+                          {j < value.length - 1 && <span className="text-ink-faint">, </span>}
+                        </span>
+                      ))}
+                      <span className="text-ink-faint">]</span>
+                    </>
+                  ) : (
+                    <span className="text-aws">{value}</span>
+                  )}
+                </motion.p>
+              ))}
+              <p className="text-ink-faint">
+                <span className="text-aws">$</span>{" "}
+                <span className="inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse bg-primary" />
               </p>
-              <p
-                className="break-words"
-                style={{ paddingLeft: "2.5rem", textIndent: "-1.5rem" }}
-              >
-                tools = [&quot;Terraform&quot;, &quot;EC2&quot;, &quot;S3&quot;, &quot;VPC&quot;,
-                &quot;IAM&quot;, &quot;RDS&quot;]
-              </p>
-              <p className="pl-4">foundation = [&quot;Linux&quot;, &quot;Python&quot;, &quot;Git&quot;]</p>
-              <p className="pl-4 pt-1.5">goal = &quot;AWS Cloud Engineer&quot;</p>
             </div>
             <div className="flex items-center gap-2 text-ink-faint">
               <span className="h-1.5 w-1.5 rounded-full bg-aws animate-pulse" />
-              hands-on AWS &amp; Terraform projects
+              Hands-on AWS, Terraform &amp; DevOps Projects
             </div>
           </div>
         </motion.div>

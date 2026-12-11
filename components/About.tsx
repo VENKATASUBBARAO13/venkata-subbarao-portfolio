@@ -1,18 +1,73 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Cloud, ShieldCheck, Layers, Activity, Zap, Terminal } from "lucide-react";
+import {
+  Cloud,
+  ShieldCheck,
+  Layers,
+  GitBranch,
+  Container,
+  Activity,
+  Zap,
+  Terminal,
+  BadgeCheck,
+  RefreshCw,
+} from "lucide-react";
 import { profile } from "@/lib/data";
 import { awsProjects } from "@/lib/aws-data";
 import AnimatedCounter from "./AnimatedCounter";
 
 const pillars = [
-  { icon: Cloud, label: "Infrastructure & Deployment", detail: "EC2, RDS, ALB, Terraform" },
-  { icon: ShieldCheck, label: "Networking & Security", detail: "VPC, Security Groups, IAM, ACM" },
-  { icon: Layers, label: "High Availability", detail: "ALB, Target Groups, health checks" },
-  { icon: Activity, label: "Monitoring & Logging", detail: "CloudWatch, Prometheus, Grafana" },
-  { icon: Zap, label: "Serverless Automation", detail: "Lambda, EventBridge, S3, Boto3" },
-  { icon: Terminal, label: "Linux & Troubleshooting", detail: "Amazon Linux, Nginx, systemd" },
+  {
+    icon: Cloud,
+    label: "AWS Cloud & Infrastructure",
+    skills: ["EC2", "S3", "VPC", "IAM", "RDS", "DynamoDB", "Lambda", "API Gateway", "CloudFront", "Route 53", "CloudTrail", "AWS Config"],
+  },
+  {
+    icon: ShieldCheck,
+    label: "Networking & Security",
+    skills: ["CIDR", "Public/Private Subnets", "Multi-AZ", "Route Tables", "IGW", "NAT Gateway", "Security Groups", "VPC Endpoints", "VPC Peering", "Bastion Host", "WAF", "ACM"],
+  },
+  {
+    icon: Layers,
+    label: "Load Balancing & High Availability",
+    skills: ["ALB", "Target Groups", "Health Checks", "Listener Rules", "Path-Based Routing", "Host-Based Routing", "Weighted Target Groups", "Sticky Sessions", "Cross-Zone Load Balancing", "ASG", "Launch Templates", "AMIs"],
+  },
+  {
+    icon: GitBranch,
+    label: "Infrastructure as Code & CI/CD",
+    skills: ["Terraform", "Terraform Modules", "Variables", "Outputs", "Environment Configurations", "Jenkins", "GitHub Actions", "Maven", "CI/CD Pipelines", "Build Automation", "GitHub Actions OIDC"],
+  },
+  {
+    icon: Container,
+    label: "Containerization & Orchestration",
+    skills: ["Docker", "Docker Images", "Docker Containers", "Dockerfile", "Kubernetes", "Kubernetes Deployments", "Kubernetes Services", "Container Orchestration"],
+  },
+  {
+    icon: Activity,
+    label: "Monitoring & Observability",
+    skills: ["CloudWatch", "CloudWatch Logs", "CloudWatch Agent", "CloudWatch Alarms", "Prometheus", "Node Exporter", "Grafana", "Alertmanager", "PagerDuty", "Infrastructure Monitoring", "Alerting"],
+  },
+  {
+    icon: BadgeCheck,
+    label: "Code Quality",
+    skills: ["SonarQube", "Static Code Analysis", "Code Quality Checks"],
+  },
+  {
+    icon: RefreshCw,
+    label: "GitOps & Continuous Delivery",
+    skills: ["Argo CD", "GitOps"],
+  },
+  {
+    icon: Zap,
+    label: "Serverless & Cloud Automation",
+    skills: ["AWS Lambda", "Python/Boto3", "EventBridge", "S3 Automation", "Automated Log Archival", "Event-Driven Workflows", "Serverless Automation"],
+  },
+  {
+    icon: Terminal,
+    label: "Linux & Deployment Operations",
+    skills: ["Linux", "Amazon Linux", "Nginx", "systemd", "AWS CLI", "SSH", "EC2 Deployment", "Bastion Host", "AWS Systems Manager", "Linux Troubleshooting"],
+  },
 ];
 
 // Computed from the real project data in lib/aws-data.ts, so these numbers
@@ -49,12 +104,14 @@ export default function About() {
             <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-secondary dark:text-white sm:text-4xl">
               AWS Cloud & DevOps Engineer.
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-ink-soft dark:text-slate-400">
-              {profile.summary}
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft dark:text-slate-400">
-              {profile.objective}
-            </p>
+            {profile.aboutParagraphs.map((para, i) => (
+              <p
+                key={i}
+                className={`${i === 0 ? "mt-6" : "mt-4"} text-base leading-relaxed text-ink-soft dark:text-slate-400`}
+              >
+                {para}
+              </p>
+            ))}
 
             <div className="mt-10 grid grid-cols-2 gap-6">
               {stats.map((s) => (
@@ -78,7 +135,7 @@ export default function About() {
                 variants={fadeUp}
                 transition={{ duration: 0.5 }}
                 whileHover={{ y: -6 }}
-                className="group rounded-2xl border border-slate-200 bg-white p-7 shadow-card transition-shadow hover:shadow-cardHover dark:border-slate-700 dark:bg-surface-cardDark"
+                className="group h-full rounded-2xl border border-slate-200 bg-white p-7 shadow-card transition-shadow hover:shadow-cardHover dark:border-slate-700 dark:bg-surface-cardDark"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                   <p.icon className="h-5 w-5" />
@@ -87,7 +144,7 @@ export default function About() {
                   {p.label}
                 </h3>
                 <p className="mt-1.5 text-sm text-ink-soft dark:text-slate-400">
-                  {p.detail}
+                  {p.skills.join(", ")}
                 </p>
               </motion.div>
             ))}

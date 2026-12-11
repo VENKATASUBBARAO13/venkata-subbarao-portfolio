@@ -7,9 +7,13 @@ export const profile = {
   location: "Vijayawada, Andhra Pradesh, India",
   roles: [
     "AWS Cloud Engineer",
-    "Terraform & AWS Infrastructure",
-    "Infrastructure as Code (IaC) Practitioner",
-    "Cloud Infrastructure Builder",
+    "Junior DevOps Engineer",
+    "Junior Cloud Engineer",
+    "Cloud Infrastructure Engineer",
+    "Associate DevOps Engineer",
+    "Cloud Support Engineer",
+    "Cloud Operations Engineer",
+    "Junior Site Reliability Engineer (SRE)",
   ],
   email: "venkatasubbarao1305@gmail.com",
   github: "https://github.com/VENKATASUBBARAO13",
@@ -20,11 +24,13 @@ export const profile = {
   resumeFileName: "Resume_Subbarao_AWS_.pdf",
   heroEyebrow: "2026 CSE Graduate • Open to Opportunities",
   heroDescription:
-    "I'm a 2026 Computer Science Engineering graduate focused on AWS Cloud and DevOps. I build cloud infrastructure with AWS and Terraform, work with Docker for containerization, and practice CI/CD and code-quality workflows using Jenkins, GitHub Actions, Maven and SonarQube. I enjoy deploying applications, configuring networking and security, and monitoring systems.",
-  summary:
-    "I'm a 2026 Computer Science Engineering graduate focused on AWS Cloud and DevOps, with hands-on experience building and documenting cloud projects. My work covers AWS infrastructure, VPC networking, EC2, RDS, load balancing, Terraform-based infrastructure automation, CI/CD workflows, monitoring, and serverless operations. During my one-month AWS Cloud internship at EWB Tech Academy, I practiced VPC configuration, VPC peering, route tables, security groups, and EC2 connectivity.",
-  objective:
-    "My DevOps toolkit includes Linux, Docker, Jenkins, GitHub Actions, Maven, SonarQube, Terraform, Prometheus, Grafana, CloudWatch, and PagerDuty. I enjoy deploying applications, automating repeatable workflows, improving code quality, troubleshooting infrastructure, and documenting what I build. I'm seeking entry-level AWS Cloud Engineer, Cloud Support Engineer, or Junior DevOps opportunities.",
+    "I'm a 2026 Computer Science Engineering graduate focused on AWS Cloud and DevOps. I build and automate AWS infrastructure — networking, compute and deployments — with Terraform, containerize applications with Docker, and practice Kubernetes deployments and GitOps workflows with Argo CD. My toolkit includes Linux, Git, Jenkins, GitHub Actions, Maven, SonarQube, CI/CD pipelines, and monitoring and observability.",
+  aboutParagraphs: [
+    "I'm a 2026 Computer Science Engineering graduate passionate about cloud infrastructure, DevOps automation, and cloud-native technologies. I have hands-on experience designing AWS infrastructure, automating deployments, building CI/CD pipelines, and working with containerized and microservices applications.",
+    "My technical expertise spans AWS, Terraform, Docker, Kubernetes, Amazon EKS, Argo CD, Jenkins, GitHub Actions, Maven, SonarQube, and observability tools such as Prometheus, Grafana, and CloudWatch.",
+    "I enjoy solving infrastructure challenges, automating repetitive processes, improving code quality, and building secure, scalable, and reliable systems through hands-on projects and continuous learning.",
+    "Currently seeking entry-level, junior, and associate-level opportunities in Cloud Engineering, DevOps, Cloud Infrastructure, Cloud Support, and Cloud Operations.",
+  ],
   footerQuote: "Always learning. Always building. Always improving.",
   footerTagline: "AWS Cloud Engineer | Cloud Infrastructure | Networking & Security",
   finalCtaHeading: "Let's build something in the cloud.",
@@ -41,6 +47,8 @@ export const heroTechBadges = [
   "GitHub Actions",
   "Maven",
   "Docker",
+  "Kubernetes",
+  "Argo CD",
   "SonarQube",
   "EC2",
   "S3",
@@ -145,187 +153,93 @@ export type Project = {
   github?: string;
   demo?: string;
   featured?: boolean;
+  image?: { src: string; alt: string };
 };
 
-// The four AWS projects come straight from lib/aws-data.ts so there is one
-// source of truth (README-verified) for both the AWS Cloud Projects overview
-// and this Selected Projects timeline. Their order is the order shown.
-const awsProjectCards: Project[] = awsProjects.map((p) => ({
-  id: p.id,
-  name: p.name,
-  category: "aws",
-  status: p.status,
-  stack: [...(p.iac ?? []), ...(p.cicd ?? []), ...p.awsServices, ...p.tools],
-  summary: p.summary,
-  bullets: [`Architecture: ${p.architecture}`, ...p.highlights],
-  github: p.github,
-}));
-
-// Earlier software projects — kept as "Other Projects" beneath the AWS work.
-const softwareProjectCards: Project[] = [
-  {
-    id: "deepfake",
-    name: "DeepFake Detection System",
-    category: "software",
-    period: "Dec 2025 — Apr 2026",
-    stack: ["Python", "Django", "PyTorch", "OpenCV", "ResNet18", "MySQL", "Bootstrap"],
-    summary:
-      "An AI-powered detection system that classifies uploaded facial images as real or manipulated, with a full prediction history and admin dashboard behind it.",
-    bullets: [
-      "Trained a ResNet18 classifier on 1,100+ facial images for real vs. manipulated detection",
-      "OpenCV face detection feeding cropped frames into the PyTorch inference pipeline",
-      "MySQL-backed prediction history for every submission",
-      "Drag-and-drop upload flow with confidence score visualization",
-      "Admin dashboard for reviewing detection history",
-    ],
-    github: "https://github.com/VENKATASUBBARAO13/DeepFake-Detection-System",
-  },
-  {
-    id: "sims",
-    name: "Student Information Management System",
-    category: "software",
-    period: "Jun 2025 — Sep 2025",
-    stack: ["Python", "Flask", "MySQL", "HTML", "CSS", "JavaScript"],
-    summary:
-      "A full-stack academic records system covering the day-to-day paperwork of a college department — records, attendance, marks, and certificates.",
-    bullets: [
-      "Student Records, Attendance, Marks, and Certificate Management modules",
-      "Full CRUD operations across every module",
-      "Secure database integration with Flask and MySQL",
-      "Responsive UI usable from a lab desktop or a phone",
-    ],
-    github: "https://github.com/VENKATASUBBARAO13/Student-Information-Management-System",
-  },
-  {
-    id: "currency",
-    name: "Currency Converter Web Application",
-    category: "software",
-    period: "Mar 2025 — May 2025",
-    stack: ["Python", "Django", "HTML", "CSS", "REST API", "Render"],
-    summary:
-      "A Django-backed converter that pulls live exchange rates from an external REST API and returns a converted value instantly.",
-    bullets: [
-      "Django backend accepting user input and returning real-time converted values",
-      "Integrated an external currency exchange REST API",
-      "Dynamic JSON parsing to keep rates current on every request",
-      "Responsive interface deployed on Render Cloud Platform",
-    ],
-    github: "https://github.com/VENKATASUBBARAO13/django-currency-converter",
-    demo: "https://currency-converter-swy9.onrender.com",
-  },
+// Selected Projects timeline: AWS Cloud & DevOps projects only, sourced from
+// lib/aws-data.ts (single source of truth). The id order below is the display order.
+const selectedProjectIds = [
+  "kubernetes-ecommerce",
+  "aws-devops-automation",
+  "aws-serverless-ecommerce",
+  "terraform-three-tier",
+  "aws-monitoring",
 ];
 
-export const projects: Project[] = [...awsProjectCards, ...softwareProjectCards];
+export const projects: Project[] = selectedProjectIds
+  .map((id) => awsProjects.find((p) => p.id === id))
+  .filter((p): p is (typeof awsProjects)[number] => Boolean(p))
+  .map((p) => ({
+    id: p.id,
+    name: p.name,
+    category: "aws",
+    status: p.status,
+    stack: [...(p.iac ?? []), ...(p.cicd ?? []), ...p.awsServices, ...p.tools],
+    summary: p.summary,
+    bullets: [`Architecture: ${p.architecture}`, ...p.highlights],
+    github: p.github,
+    image: p.image,
+    featured: p.id === "kubernetes-ecommerce",
+  }));
 
 export type SkillGroup = {
   label: string;
   emoji: string;
   items: string[];
+  /** Highlighted card (gradient border + glow). */
   featured?: boolean;
-  /** Smaller, secondary styling for the supporting development groups. */
-  compact?: boolean;
-  /** Span two grid columns from this breakpoint up (keeps the 3-column grid full). */
-  colSpan?: "sm" | "lg";
+  /** Tailwind column-span classes for the 2-col (sm) / 3-col (lg) grid. */
+  span?: string;
 };
 
-// The general "Toolkit" section (distinct from the dedicated AWS & Cloud
-// Skills section). AWS & Cloud leads and is visually emphasized. Every skill
-// listed here is completed and uses the same tag style.
+// The general "Toolkit" section. Order + spans keep every grid row full:
+// lg: [AWS ×2 | IaC] [DevOps ×2 | Containers] [Networking | Monitoring | Serverless] [Linux ×3]
+// sm: [AWS ×2] [IaC | DevOps] [Containers | Networking] [Monitoring | Serverless] [Linux ×2]
 export const skills: SkillGroup[] = [
   {
     label: "AWS & Cloud",
     emoji: "☁️",
-    items: [
-      "EC2",
-      "S3",
-      "VPC",
-      "IAM",
-      "RDS",
-      "Route 53",
-      "CloudWatch",
-      "CloudFront",
-      "CloudTrail",
-      "Lambda",
-      "DynamoDB",
-      "API Gateway",
-      "EventBridge",
-      "AWS Config",
-      "AWS WAF",
-      "ACM",
-    ],
     featured: true,
-  },
-  {
-    label: "Networking & Infrastructure",
-    emoji: "🌐",
-    items: [
-      "CIDR",
-      "Public/Private Subnets",
-      "Route Tables",
-      "Internet Gateway",
-      "NAT Gateway",
-      "Security Groups",
-      "VPC Endpoints",
-      "VPC Peering",
-      "ALB",
-      "Target Groups",
-      "Auto Scaling",
-    ],
+    span: "sm:col-span-2 lg:col-span-2",
+    items: ["EC2", "S3", "VPC", "IAM", "RDS", "DynamoDB", "Route 53", "CloudWatch", "CloudFront", "CloudTrail", "Lambda", "API Gateway", "EventBridge", "AWS Config", "AWS WAF", "ACM"],
   },
   {
     label: "Infrastructure as Code",
     emoji: "🧱",
-    items: [
-      "Terraform",
-      "Terraform Modules",
-      "Variables and Outputs",
-      "Environment-specific Configurations",
-      "Infrastructure Planning and Validation",
-    ],
+    items: ["Terraform", "Terraform Modules", "Variables", "Outputs", "Environment-specific Configurations", "Infrastructure Planning and Validation"],
   },
   {
     label: "DevOps & CI/CD",
     emoji: "🔄",
-    items: ["Jenkins", "GitHub Actions", "Maven", "Docker", "SonarQube", "CI/CD Pipelines", "Build Automation"],
+    featured: true,
+    span: "lg:col-span-2",
+    items: ["Linux", "Git", "GitHub", "Jenkins", "GitHub Actions", "Maven", "Docker", "Kubernetes", "SonarQube", "Argo CD", "GitOps", "CI/CD Pipelines", "Build Automation", "Pipeline Automation", "GitHub Actions OIDC"],
+  },
+  {
+    label: "Containerization & Orchestration",
+    emoji: "🐳",
+    items: ["Docker", "Docker Images", "Containers", "Dockerfile", "Kubernetes", "Container Orchestration", "Deployments", "Services"],
+  },
+  {
+    label: "Networking & Infrastructure",
+    emoji: "🌐",
+    items: ["CIDR", "Public/Private Subnets", "Route Tables", "Internet Gateway", "NAT Gateway", "Security Groups", "VPC Endpoints", "VPC Peering", "Bastion Host", "ALB", "Target Groups", "Auto Scaling"],
   },
   {
     label: "Monitoring & Observability",
     emoji: "📈",
-    items: [
-      "CloudWatch",
-      "CloudWatch Logs",
-      "CloudWatch Agent",
-      "Prometheus",
-      "Grafana",
-      "Node Exporter",
-      "Alertmanager",
-      "PagerDuty",
-    ],
+    items: ["CloudWatch", "CloudWatch Logs", "CloudWatch Agent", "CloudWatch Alarms", "Prometheus", "Node Exporter", "Grafana", "Alertmanager", "PagerDuty", "Monitoring and Alerting"],
   },
   {
-    label: "Linux & Tools",
-    emoji: "🛠️",
-    items: ["Linux", "Amazon Linux", "Nginx", "AWS CLI", "Git", "GitHub", "VS Code"],
+    label: "Serverless & Automation",
+    emoji: "⚡",
+    items: ["AWS Lambda", "EventBridge", "API Gateway", "Python/Boto3", "S3 Automation", "Event-driven Workflows", "Log Archival Automation"],
   },
   {
-    label: "Programming & Databases",
-    emoji: "💻",
-    items: ["Python", "SQL", "MySQL", "Boto3", "Flask", "Django", "REST APIs"],
-    compact: true,
-    colSpan: "lg",
-  },
-  {
-    label: "Web Development",
-    emoji: "🧩",
-    items: ["HTML", "CSS", "JavaScript"],
-    compact: true,
-  },
-  {
-    label: "AI / ML",
-    emoji: "🤖",
-    items: ["PyTorch", "OpenCV", "ResNet18"],
-    compact: true,
-    colSpan: "sm",
+    label: "Linux & Deployment Operations",
+    emoji: "🐧",
+    span: "sm:col-span-2 lg:col-span-3",
+    items: ["Linux", "Amazon Linux", "Nginx", "systemd", "AWS CLI", "SSH", "EC2 Deployment", "Bastion Host", "AWS Systems Manager", "Troubleshooting"],
   },
 ];
 
@@ -415,16 +329,10 @@ export type FeaturedRepo = {
 const featuredRepoDescriptions: Record<string, string> = {
   "terraform-three-tier":
     "Modular Terraform infrastructure for a three-tier AWS application: networking, bastion, frontend and backend launch templates, Auto Scaling Groups, separate ALBs and a private RDS MySQL database, with dev, test and prod entry points. Includes a screenshot gallery.",
-  "aws-python-github-actions":
-    "Terraform-provisioned VPC and EC2, with GitHub Actions workflows that deploy a Flask app over SSH, through a Bastion Host, and through AWS Systems Manager.",
-  "github-actions-terraform-cicd":
-    "GitHub Actions pipeline that validates and plans Terraform, then applies the saved plan to AWS only after manual approval through a protected production environment.",
   "aws-ecommerce":
     "Flipkart-style e-commerce app on EC2 with an RDS MySQL backend, ALB + ACM HTTPS, a Route 53 custom domain and an Nginx reverse proxy. Includes step-by-step deployment docs and screenshots.",
   "aws-monitoring":
     "Prometheus, Grafana and Node Exporter on EC2 with a CloudWatch data source, plus Alertmanager → PagerDuty alerting with alert and recovery testing.",
-  "aws-log-automation":
-    "CloudWatch Agent log collection from EC2 into CloudWatch Logs, with Lambda (Python/Boto3), EventBridge and S3 for automated log archival.",
   "aws-full-stack":
     "UserFlow CRUD app on a three-tier AWS architecture: frontend and Flask backend on EC2 behind ALBs, an RDS MySQL data tier, and a custom domain via Route 53.",
 };

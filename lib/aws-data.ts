@@ -20,6 +20,14 @@ export const statusLabel: Record<SkillStatus, string> = {
 };
 
 export const repoUrls = {
+  kubernetesEcommerce:
+    "https://github.com/VENKATASUBBARAO13/kubernetes-veeraops-ecommerce-microservices-app",
+  devopsAutomation:
+    "https://github.com/VENKATASUBBARAO13/AWS-DevOps-Deployment-Automation",
+  serverlessEcommerce:
+    "https://github.com/VENKATASUBBARAO13/AWS-Serverless-Ecommerce-Project",
+  kubernetesPractice: "https://github.com/VENKATASUBBARAO13/Kubernetes-practice",
+  allRepositories: "https://github.com/VENKATASUBBARAO13?tab=repositories",
   terraformThreeTier:
     "https://github.com/VENKATASUBBARAO13/Module-Three-Tier-Terraform-Project",
   terraformPractice: "https://github.com/VENKATASUBBARAO13/Terraform-practice",
@@ -181,6 +189,7 @@ export const awsSkillCategories: AwsSkillCategory[] = [
       P("GitHub Actions"),
       P("Maven"),
       P("Docker"),
+      P("Kubernetes"),
       P("SonarQube"),
       P("CI/CD"),
       P("Build Automation"),
@@ -232,10 +241,82 @@ export type AwsProject = {
   tools: string[];
   status?: "Completed" | "In Progress";
   github: string;
+  /** Screenshot or architecture diagram taken from the repository. */
+  image?: { src: string; alt: string };
 };
 
 // Order matters: this is the order shown on the site.
 export const awsProjects: AwsProject[] = [
+  {
+    // Source: repository README, EKS-Terraform/, k8s-argocd/, efk-stack/,
+    // grafana-prometheous/ and .github/workflows (application-build, infra-eks).
+    id: "kubernetes-ecommerce",
+    name: "Kubernetes E-Commerce Microservices Deployment",
+    summary:
+      "A microservices e-commerce application on Amazon EKS: 19 Nginx-served storefront services and a Python Flask backend, each containerized with Docker, published to Amazon ECR and delivered to the cluster GitOps-style with GitHub Actions and Argo CD.",
+    architecture:
+      "GitHub Actions → Docker images → Amazon ECR → manifest update → Argo CD → Amazon EKS (Ingress-Nginx → frontend services → Flask backend) → Amazon RDS MySQL",
+    highlights: [
+      "Terraform provisions the EKS cluster, managed node group and add-ons (VPC CNI, CoreDNS, kube-proxy, EBS CSI) in a VPC with public and private subnets and a NAT Gateway, plus an RDS MySQL instance; state is kept in S3",
+      "GitHub Actions workflow runs Terraform validate and plan, then applies the saved plan; a second workflow builds and pushes images to ECR and commits the updated image tags",
+      "Argo CD Application manifests sync each frontend service, the backend and the logging stack into the cluster",
+      "Kubernetes Deployments, ClusterIP Services, ConfigMaps and an Ingress routed through Ingress-Nginx",
+      "Observability with an EFK stack (Elasticsearch, Fluent Bit, Kibana) and Prometheus and Grafana installed via the kube-prometheus-stack Helm chart",
+    ],
+    iac: ["Terraform"],
+    cicd: ["GitHub Actions", "Argo CD"],
+    awsServices: ["Amazon EKS", "Amazon ECR", "RDS", "VPC", "IAM", "S3"],
+    tools: ["Kubernetes", "Docker", "Ingress-Nginx", "Helm", "Prometheus", "Grafana", "Elasticsearch", "Kibana", "Flask", "Nginx"],
+    status: "Completed",
+    github: repoUrls.kubernetesEcommerce,
+    image: {
+      src: "/images/projects/kubernetes-ecommerce.webp",
+      alt: "Storefront of the Kubernetes e-commerce microservices application",
+    },
+  },
+  {
+    // Source: repository README, terraform/, .github/workflows, scripts/, monitoring/.
+    id: "aws-devops-automation",
+    name: "AWS DevOps Deployment Automation",
+    summary:
+      "FoodRush, a three-tier food-ordering app (React and Nginx, Node.js and Express, Amazon RDS MySQL), deployed to EC2 by an automated pipeline: Terraform provisions the infrastructure, GitHub Actions tests the code and enforces a SonarQube Quality Gate, and Docker images move through Amazon ECR to EC2 via AWS Systems Manager.",
+    architecture:
+      "GitHub Actions → Terraform (EC2, RDS, IAM) → tests → SonarQube Quality Gate → Docker builds → Amazon ECR → SSM Run Command → EC2 (Docker Compose) → RDS MySQL",
+    highlights: [
+      "Five GitHub Actions workflows: full environment setup (fresh or resume), Terraform plan/apply/destroy, SonarQube analysis, build-and-push, and deploy",
+      "Terraform with private S3 remote state provisions separate application and SonarQube EC2 instances (Amazon Linux 2023), a non-public RDS MySQL database, IAM roles and security groups",
+      "Vitest and React Testing Library coverage feeds a SonarQube Quality Gate; Docker multi-stage images are built and pushed to ECR with commit-SHA tags only when the gate passes",
+      "Deployment through SSM Run Command and Docker Compose, with Node Exporter, Prometheus and Grafana on the host and an automatically created CloudWatch dashboard",
+      "Deployed and tested in a Pluralsight AWS sandbox; a clean end-to-end fresh run with the final fixes is still to be validated",
+    ],
+    iac: ["Terraform"],
+    cicd: ["GitHub Actions"],
+    awsServices: ["EC2", "RDS", "Amazon ECR", "IAM", "Systems Manager", "CloudWatch", "S3"],
+    tools: ["Docker", "Docker Compose", "SonarQube", "Prometheus", "Grafana", "React", "Node.js", "Nginx"],
+    status: "In Progress",
+    github: repoUrls.devopsAutomation,
+  },
+  {
+    // Source: repository README, terraform/, services/ and .github/workflows.
+    id: "aws-serverless-ecommerce",
+    name: "AWS Serverless E-Commerce Application",
+    summary:
+      "CloudCart, a serverless storefront: a private S3 frontend served through CloudFront, an API Gateway HTTP API backed by Python Lambda functions for products, cart and orders, and DynamoDB for persistence, all provisioned with Terraform and deployed through GitHub Actions.",
+    architecture:
+      "Browser → AWS WAF → CloudFront → private S3 frontend; Browser → API Gateway → Lambda (products, cart, orders) → DynamoDB",
+    highlights: [
+      "Terraform defines API Gateway, three Lambda functions, DynamoDB tables (via a reusable module), IAM roles, the private S3 bucket and CloudFront with Origin Access Control",
+      "GitHub Actions workflows validate and deploy Terraform, seed the product catalog, sync the frontend to S3 and invalidate the CloudFront cache",
+      "AWS WAF web ACL on CloudFront, configured in the console, with CloudWatch for Lambda logs and WAF traffic monitoring",
+      "Deployed in a Pluralsight AWS sandbox with product search, filtering, cart and order tracking",
+    ],
+    iac: ["Terraform"],
+    cicd: ["GitHub Actions"],
+    awsServices: ["Lambda", "API Gateway", "DynamoDB", "S3", "CloudFront", "AWS WAF", "IAM", "CloudWatch"],
+    tools: ["Python", "JavaScript"],
+    status: "Completed",
+    github: repoUrls.serverlessEcommerce,
+  },
   {
     id: "terraform-three-tier",
     name: "Modular Three-Tier AWS Infrastructure with Terraform",
@@ -256,6 +337,10 @@ export const awsProjects: AwsProject[] = [
     tools: ["Security Groups", "Bastion Host"],
     status: "Completed",
     github: repoUrls.terraformThreeTier,
+    image: {
+      src: "/images/projects/terraform-three-tier.webp",
+      alt: "Three-tier application reached through the frontend Application Load Balancer",
+    },
   },
   {
     id: "aws-ecommerce",
@@ -292,24 +377,10 @@ export const awsProjects: AwsProject[] = [
     tools: ["Prometheus", "Grafana", "Node Exporter", "Alertmanager", "PagerDuty"],
     status: "Completed",
     github: repoUrls.monitoring,
-  },
-  {
-    id: "aws-log-automation",
-    name: "AWS EC2 Log Automation & S3 Archival Project",
-    summary:
-      "Collects EC2 logs with the CloudWatch Agent into CloudWatch Logs and archives them to a private S3 bucket, using a Python/Boto3 Lambda function on an EventBridge schedule alongside CloudWatch Logs export.",
-    architecture:
-      "EC2 → CloudWatch Agent → CloudWatch Logs → Lambda (EventBridge schedule) → Amazon S3",
-    highlights: [
-      "IAM role with the CloudWatchAgentServerPolicy lets the Agent ship /var/log/* from Amazon Linux to a log group",
-      "Private S3 bucket with Block Public Access and a bucket policy that allows CloudWatch Logs export",
-      "Lambda function (lambda/log_automation.py) triggered by an EventBridge scheduled rule automates log processing and archival",
-      "Verified through CloudWatch log groups and streams, Lambda test runs, and archived log files in S3",
-    ],
-    awsServices: ["EC2", "CloudWatch", "Lambda", "S3", "EventBridge", "IAM"],
-    tools: ["Python", "Boto3", "Amazon Linux"],
-    status: "Completed",
-    github: repoUrls.logAutomation,
+    image: {
+      src: "/images/projects/ec2-monitoring-architecture.svg",
+      alt: "Architecture diagram of the EC2 monitoring and alerting setup",
+    },
   },
   {
     id: "aws-full-stack",
@@ -329,47 +400,6 @@ export const awsProjects: AwsProject[] = [
     status: "Completed",
     github: repoUrls.fullStack,
   },
-  {
-    id: "aws-python-github-actions",
-    name: "AWS Python App Deployment with Terraform & GitHub Actions",
-    summary:
-      "Terraform provisions a VPC with public and private subnets, an Internet Gateway, a NAT Gateway and EC2 instances; GitHub Actions workflows then deploy a Python Flask application to EC2 in three ways — public SSH, a Bastion Host, and AWS Systems Manager.",
-    architecture:
-      "GitHub Actions → SSH | Bastion Host | SSM Run Command → EC2 (Flask + Gunicorn on port 5000)",
-    highlights: [
-      "Terraform defines the VPC, public and private subnets, Internet and NAT Gateways, route tables, security groups and EC2 instances",
-      "Terraform workflow runs fmt check, validate and plan, uploads the saved plan as an artifact, then applies it in a separate job; a separate workflow handles destroy",
-      "Three deployment workflows: public EC2 over SSH, private EC2 through a Bastion Host, and private EC2 through Systems Manager Run Command without SSH",
-      "Flask app served by Gunicorn under systemd, with a /health endpoint check after each deployment",
-      "All workflows are manually triggered (workflow_dispatch) and use a GitHub production environment; credentials are GitHub secrets — GitHub OIDC is not configured",
-    ],
-    iac: ["Terraform"],
-    cicd: ["GitHub Actions"],
-    awsServices: ["VPC", "EC2", "Systems Manager", "IAM"],
-    tools: ["Flask", "Gunicorn", "Bastion Host"],
-    status: "Completed",
-    github: repoUrls.githubActionsDeploy,
-  },
-  {
-    id: "github-actions-terraform-cicd",
-    name: "Terraform CI/CD with GitHub Actions and AWS",
-    summary:
-      "A GitHub Actions workflow that validates and plans Terraform in one job, then applies the saved plan only after manual approval through a protected production environment, provisioning an AWS VPC and subnet.",
-    architecture:
-      "workflow_dispatch → Plan job (init, validate, plan) → manual approval (production) → Apply job → AWS VPC + subnet",
-    highlights: [
-      "Separate plan and apply jobs; the apply job needs the plan job and applies the exact saved plan, passed between jobs as an artifact",
-      "A protected production environment with a required reviewer gates the apply step",
-      "VPC and subnet defined in Terraform with variable CIDR blocks and Name tags",
-      "Manually triggered; AWS credentials are repository secrets (the README recommends GitHub OIDC for production-grade use)",
-    ],
-    iac: ["Terraform"],
-    cicd: ["GitHub Actions"],
-    awsServices: ["VPC"],
-    tools: ["Approval gate"],
-    status: "Completed",
-    github: repoUrls.githubActionsTerraform,
-  },
 ];
 
 // Secondary resource — deliberately NOT part of `awsProjects`. The repository
@@ -381,6 +411,15 @@ export const terraformPractice = {
     "A day-by-day Terraform practice repository: seven folders (Day 1 to Day 7) of hands-on Infrastructure as Code exercises.",
   tags: ["Terraform", "Infrastructure as Code"],
   github: repoUrls.terraformPractice,
+};
+
+// Source: repository README and its day-by-day folders (Day 1 to Day 19).
+export const kubernetesPractice = {
+  name: "Kubernetes Practice",
+  summary:
+    "A day-by-day Kubernetes practice repository with YAML manifests and notes covering Pods, ReplicaSets, Deployments and rollout strategies, Services and Ingress, autoscaling, scheduling, RBAC and service accounts, probes and resource limits, StatefulSets, Helm, Argo CD GitOps, monitoring, and Amazon EKS with Terraform.",
+  tags: ["Kubernetes", "Helm", "Argo CD", "Amazon EKS"],
+  github: repoUrls.kubernetesPractice,
 };
 
 /* -------------------------------------------------------------------------- */
@@ -519,6 +558,30 @@ export const awsJourney: JourneyStep[] = [
     ],
   },
   {
+    // Demonstrated = shown in the Kubernetes and AWS DevOps Deployment
+    // Automation repositories. Jenkins and Maven appear in no repository, so
+    // they stay under completed study topics.
+    title: "DevOps Technologies",
+    demonstrated: [
+      "Linux",
+      "Git and GitHub",
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions",
+      "Terraform",
+      "SonarQube",
+      "CI/CD",
+      "Infrastructure as Code",
+      "Containerization",
+      "Build and Pipeline Automation",
+    ],
+    completed: ["Jenkins", "Maven"],
+    links: [
+      { label: "Kubernetes E-Commerce Microservices", url: repoUrls.kubernetesEcommerce },
+      { label: "AWS DevOps Deployment Automation", url: repoUrls.devopsAutomation },
+    ],
+  },
+  {
     title: "Monitoring & Logging",
     demonstrated: [
       "CloudWatch Agent & Logs",
@@ -593,6 +656,28 @@ export const awsLabs: AwsLab[] = [
     status: "practiced",
     repoUrl: repoUrls.githubActionsTerraform,
     repoLabel: "View GitHub Actions project",
+  },
+  {
+    service: "DevOps Technologies",
+    description:
+      "Hands-on DevOps exercises across Linux, Git, containers, Kubernetes, CI/CD pipelines, Infrastructure as Code and code-quality analysis, applied in the Kubernetes e-commerce and AWS DevOps deployment projects.",
+    tags: [
+      "Linux Administration",
+      "Git and GitHub",
+      "Docker Images and Containers",
+      "Dockerfile",
+      "Kubernetes Fundamentals",
+      "Kubernetes Deployments and Services",
+      "Jenkins Pipelines",
+      "GitHub Actions Workflows",
+      "Maven Build Automation",
+      "Terraform Infrastructure Automation",
+      "SonarQube Code Quality Analysis",
+      "CI/CD Pipeline Automation",
+    ],
+    status: "practiced",
+    repoUrl: repoUrls.kubernetesEcommerce,
+    repoLabel: "View Kubernetes project",
   },
   {
     service: "Docker & SonarQube — Containerization and Code Quality",
