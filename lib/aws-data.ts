@@ -21,7 +21,7 @@ export const statusLabel: Record<SkillStatus, string> = {
 
 export const repoUrls = {
   kubernetesEcommerce:
-    "https://github.com/VENKATASUBBARAO13/kubernetes-veeraops-ecommerce-microservices-app",
+    "https://github.com/VENKATASUBBARAO13/kubernetes-ecommerce-microservices-deployment",
   devopsAutomation:
     "https://github.com/VENKATASUBBARAO13/AWS-DevOps-Deployment-Automation",
   serverlessEcommerce:
