@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36" height="38" viewBox="0 0 36 38">
+  <defs>
+    <path id="shape" d="M13 5C11.45 5 10.6 6.2 10.6 7.8V20L7.7 17.3C4.9 14.9 2.5 18.5 4.6 20.7L12 28.2Q13.7 30 13.7 32.3H27Q26.8 30.1 27.9 27.7Q30 24.1 30 20.7V16.9C30 13.8 25.2 13.6 25.2 16.9V18.4V14.9C25.2 11.65 20.4 11.65 20.4 14.9V17V13.35C20.4 10 15.45 10 15.45 13.35V16V7.8C15.45 6.1 14.5 5 13 5Z"/>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.9"/></filter>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#06358e"/><stop offset="1" stop-color="#071b52" stop-opacity=".88"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <use xlink:href="#shape" stroke="#007aff" stroke-width="5.3" filter="url(#glow)"/>
+    <use xlink:href="#shape" stroke="#0744ba" stroke-width="3.6" fill="url(#glass)"/>
+    <use xlink:href="#shape" stroke="#16e9ff" stroke-width="2.95"/>
+    <use xlink:href="#shape" stroke="#efffff" stroke-width="1.42"/>
+  </g>
+</svg>

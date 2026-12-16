@@ -1,0 +1,51 @@
+/* A small, optional companion lives on the edge of the current section. */
+#effects{display:inline-flex;align-items:center;gap:.55rem;color:var(--text);min-height:2.6rem}
+#effects::before{content:"";width:1.82rem;height:1rem;border-radius:1rem;background:radial-gradient(circle at .51rem 50%,white .33rem,transparent .36rem),#707f96}
+#effects[aria-pressed=true]::before{background:radial-gradient(circle at 1.31rem 50%,white .33rem,transparent .36rem),var(--cta)}
+#effects:hover{color:var(--accent)}
+#byte{--diameter:clamp(38px,4vw,52px);position:fixed;top:0;left:0;width:var(--diameter);height:var(--diameter);z-index:7;isolation:isolate;will-change:transform;line-height:1.35;opacity:0;pointer-events:none;transition:opacity .45s ease}
+#byte.flying{opacity:1;pointer-events:auto}
+body.modal #byte,body:has(#navigation.open) #byte{opacity:0;pointer-events:none}
+#byte-face{transform:rotate(var(--lean,0deg));display:block;width:100%;height:100%;border-radius:46%;touch-action:manipulation;transition:scale .28s;filter:drop-shadow(0 4px 5px #173b8736)}
+#byte-face svg{width:100%;height:100%;display:block;overflow:visible}
+#byte-face svg *{pointer-events:none}
+#byte .boost{transform-origin:50px 85px;animation:jet .54s ease-in-out infinite alternate}
+#byte .eyes{transform-origin:50px 40px;animation:blink-bot 5.2s infinite}
+#byte .wave{transform-origin:80px 63px}
+#byte.talking #byte-face{scale:1.06}
+#byte.talking .wave{animation:wave-bot .46s 2 alternate ease-in-out}
+@keyframes jet{to{transform:scaleY(.64);opacity:.68}}
+@keyframes blink-bot{0%,78%,81%,100%{transform:scaleY(1)}79.5%{transform:scaleY(.08)}}
+@keyframes wave-bot{0%{transform:rotate(-100deg)}50%{transform:rotate(-136deg)}100%{transform:rotate(-110deg)}}
+#byte-message{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(var(--shift,-50%));pointer-events:none;padding:.7rem .9rem;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));box-shadow:0 6px 24px #00133b29;border-radius:1rem;background:var(--bg);color:var(--ink);font-size:.895rem;font-weight:700;width:max-content;max-width:min(17.3rem,84vw);line-height:1.45;text-wrap:pretty}
+#byte-message:not([hidden]){animation:byte-speak .23s ease-out}
+@keyframes byte-speak{from{opacity:0;translate:0 3px}}
+#byte-message:after{content:'';position:absolute;bottom:-7px;left:var(--tip,50%);width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:var(--bg);border-color:inherit;border-style:solid;border-width:0 1px 1px 0}
+#byte-message.below{bottom:auto;top:calc(100% + 9px)}
+#byte-message.below:after{top:-7px;transform:translateX(-50%) rotate(225deg)}
+#rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:11;contain:strict}
+#rain i{position:absolute;top:0;left:0;width:20px;height:20px;opacity:0;filter:drop-shadow(0 1px 2px #167afb40)}
+#rain svg,#rain canvas{display:block;width:100%;height:100%}
+#rain .aws-drop canvas+canvas,[data-theme=dark] #rain .aws-drop canvas:first-child{display:none}
+[data-theme=dark] #rain .aws-drop canvas+canvas{display:block}
+[data-theme=dark] #rain i{filter:brightness(1.24) drop-shadow(0 0 4px #2787ff70)}
+@media(max-width:960px){
+  #byte{--diameter:42px;z-index:10}
+  #byte-message{font-size:.84rem}
+}
+@media(max-width:390px){
+  #byte{--diameter:36px}
+  .nav-row .brand{gap:.22rem}
+}
+@media(max-width:390px) and (max-height:760px),(max-width:360px){
+  #back-top,#back-top.gallery-top{left:calc(5% + 4.5rem)}
+}
+@media(prefers-reduced-motion:reduce){#byte *,#byte{animation:none!important;transition:none!important}#rain{display:none}}
+@media print{#byte,#effects,#rain{display:none!important}}
+@media(max-width:960px){
+  #byte{--diameter:34px;z-index:7;pointer-events:none}
+  #byte.flying #byte-face{pointer-events:auto}
+  #byte-face svg{transform:scale(var(--byte-scale,1));transform-origin:center}
+  #byte.tucked #byte-face{clip-path:circle(26% at center)}
+  body.modal #byte #byte-face,body:has(#navigation.open) #byte #byte-face{pointer-events:none}
+}

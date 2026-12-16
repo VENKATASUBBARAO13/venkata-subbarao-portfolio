@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Venkata Subbarao Ventrapragada, a Cloud and DevOps engineer in Vijayawada, India. Explore AWS projects and guided Google Cloud and Azure labs.">
+  <title>Venkata Subbarao — Multicloud &amp; DevOps Engineer</title>
+  <link rel="preload" href="intro.js" as="script" fetchpriority="high">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dm-sans-700Bold.woff" as="font" type="font/woff" crossorigin>
+  <script>try { if(localStorage.getItem('vs-appearance')==='light')document.documentElement.dataset.theme='light' } catch {}</script>
+  <style>
+  /* The opening frame can paint before the rest of the page styles arrive. */
+  #startup[hidden]{display:none}
+  #startup{--night:#0d1627;--fog:#173967;--water:#0d3c52;--paper:#f3f7ff;--blue:#76afff;--aqua:#34e3d6;
+    --size:min(32vw,54vh,485px);--gap:calc(var(--size) * .49);--offset:min(21vw,26vh,300px);
+    position:fixed;inset:0;overflow:hidden;z-index:50;isolation:isolate;user-select:none;
+    font:700 min(5.35vw,10.8vh,82px)/1.05 'DM Sans',Arial,sans-serif;color:var(--paper)}
+  [data-theme=light] #startup{--night:#f8fbff;--fog:#dceaff;--water:#d3f6fa;--paper:#10192c;--blue:#195ee4;--aqua:#007b93}
+  .boot-sky,.boot-sky:before,.boot-sky:after{position:absolute;inset:0;content:''}
+  .boot-sky{background:radial-gradient(ellipse 45% 68% at 49% 50%,var(--fog),transparent),radial-gradient(ellipse 42% 65% at 91% 25%,var(--water),transparent),var(--night)}
+  .boot-sky:before{background:linear-gradient(90deg,#528be622 1px,transparent 1px),linear-gradient(#528be622 1px,transparent 1px);background-size:86px 86px;background-position:center;mask-image:radial-gradient(ellipse,#000,transparent 80%)}
+  .boot-sky:after{inset:50% auto auto 50%;width:min(52vw,76vh);height:min(52vw,76vh);
+    transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-20deg);border:2px dashed #67a8ff55;border-radius:50%;
+    background:radial-gradient(circle at 12% 18%,var(--blue) 0 4px,transparent 5px),radial-gradient(circle at 90% 80%,var(--aqua) 0 4px,transparent 5px)}
+  .boot-mark{position:absolute;top:9%;left:50%;transform:translateX(-50%);width:clamp(30px,4.9vh,54px)}
+  .boot-welcome,.boot-caption{position:absolute;left:0;width:100%;text-align:center;line-height:1.25}
+  .boot-welcome{bottom:calc(50% + var(--offset));font-size:clamp(21px,min(3vw,5vh),45px);letter-spacing:-.045em}
+  .boot-caption{top:calc(50% + var(--offset));display:flex;align-items:center;justify-content:center;gap:1em;
+    font-size:clamp(12px,min(1.4vw,2.7vh),21px);text-transform:uppercase;color:var(--blue);letter-spacing:.31em}
+  .boot-caption:before,.boot-caption:after{content:"";width:3.4em;height:1px;background:linear-gradient(90deg,transparent,currentColor);opacity:.75}
+  .boot-caption:after{transform:rotate(180deg)}
+  .boot-name{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--gap));white-space:nowrap;letter-spacing:-.06em}
+  .boot-name span:first-child{text-align:right}
+  .boot-name span+span{background:linear-gradient(109deg,var(--blue),var(--aqua));color:transparent;background-clip:text;-webkit-background-clip:text;width:max-content;padding-right:.09em}
+  .boot-model{position:absolute;top:50%;left:50%;width:var(--size);height:auto;transform:translate(-50%,-45%);filter:drop-shadow(0 12px 18px #0a47ae26)}
+  .boot-line{width:clamp(100px,12vw,190px);height:3px;position:absolute;bottom:11%;left:50%;transform:translateX(-50%);border-radius:4px;background:#74a6e338;overflow:hidden}
+  .boot-line:before{content:'';display:block;width:54%;height:100%;background:linear-gradient(90deg,var(--blue),var(--aqua));border-radius:inherit;animation:scan 1.12s ease-in-out infinite alternate}
+  @keyframes scan{from{transform:translateX(-5%)}to{transform:translateX(93%)}}
+  .starting .cloud-model canvas{visibility:hidden}
+  .starting .cloud-model,.starting .intro>*,.starting h1 .word{animation-play-state:paused!important}
+  .starting.landing .intro>*,.starting.landing h1 .word{animation-play-state:running!important}
+  .launched #network{animation:none}
+  .starting #byte,.starting #rain{opacity:0;pointer-events:none}
+  @media(orientation:portrait){
+    #startup{--size:min(80vw,43vh,440px);--offset:calc(var(--size) * .36);font-size:min(9.6vw,5.6vh,64px)}
+    .boot-sky:after{width:calc(var(--size) * 1.18);height:calc(var(--size) * 1.18);transform:translate(-50%,-50%) rotateX(59deg) rotateZ(-20deg)}
+    .boot-welcome{bottom:calc(50% + var(--offset) + 2vh);font-size:min(7.7vw,4.7vh,42px)}
+    .boot-name{top:calc(50% + var(--offset) + .57em);display:flex;justify-content:center;gap:.23em}
+    .boot-caption{top:calc(50% + var(--offset) + min(13vw,8vh,86px));font-size:clamp(11px,1.8vh,18px)}
+    .boot-mark{top:12%;width:clamp(30px,5.5vh,52px)}
+    .boot-line{bottom:9%}
+  }
+  @media(orientation:landscape) and (max-height:500px){
+    .boot-mark{top:5%;width:7vh}
+    .boot-line{bottom:6%}
+  }
+  @media(prefers-reduced-motion:reduce),print{#startup{display:none}}
+  </style>
+  <script defer src="illustrations.js"></script>
+  <script defer src="projects.js"></script>
+  <link rel="preload" href="media/hero.webp" as="image">
+  <link rel="preload" href="media/piece-2.webp" as="image">
+  <script defer src="main.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="cloud.js"></script>
+  <script defer src="journey.js"></script>
+  <script defer src="labs.js"></script>
+  <script defer src="contributions.js"></script>
+  <script defer src="activity.js"></script>
+  <script defer src="captures.js"></script>
+  <script defer src="explore.js"></script>
+  <script defer src="companion.js"></script>
+</head>
+<body>
+<div id="startup" hidden role="status" aria-label="Loading Venkata Subbarao’s portfolio">
+  <div class="boot-sky"></div>
+  <img class="boot-mark" src="mark.svg" alt="">
+  <div class="boot-welcome" aria-hidden="true">Welcome to</div>
+  <div class="boot-name" aria-hidden="true"><span>Venkata</span> <span>Subbarao</span></div>
+  <div class="boot-caption" aria-hidden="true">Portfolio</div>
+  <canvas class="boot-model" width="960" height="560" aria-hidden="true"></canvas>
+  <div class="boot-line"></div>
+</div>
+<script src="intro.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="cloud.css">
+  <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="companion.css">
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.9"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="6" cy="19" r="2.3"/><path d="M6 7.4v9.2M18 8.4c0 5-12 1-12 8.2"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z" fill="currentColor"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18.5a4.8 4.8 0 0 1-.5-9.6A6.8 6.8 0 0 1 18.6 10a4.3 4.3 0 0 1-1 8.5Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 8 6a1.75 1.75 0 0 0 2 0l8-6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10C19.5 15 12 21.5 12 21.5S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M4.5 5h5l2.2 2.5h8A2.3 2.3 0 0 1 22 10v7A2.5 2.5 0 0 1 19.5 19.5h-15A2.5 2.5 0 0 1 2 17V7.5A2.5 2.5 0 0 1 4.5 5Z"/><path d="M2 10h20"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2.5 2.5 0 0 0 2.5 2.5h13A2.5 2.5 0 0 0 21 18v-3"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.15A9.1 9.1 0 0 1 10.85 3 9.05 9.05 0 1 0 21 13.15Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.3 1.3m11.4 11.4L19 19M5 19l1.3-1.3M17.7 6.3 19 5"/></symbol>
+  <symbol id="gh-mark" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .85a11.45 11.45 0 0 0-3.62 22.32c.57.1.78-.25.78-.55l-.02-2.13c-3.18.7-3.86-1.35-3.86-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.33.94.1-.74.4-1.24.73-1.53-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.44-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.17a11 11 0 0 1 5.73 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.07 0 4.39-2.68 5.35-5.23 5.64.41.36.78 1.05.78 2.12l-.01 3.14c0 .3.21.66.79.55A11.45 11.45 0 0 0 12 .85Z"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.25 1.5h17.5a1.75 1.75 0 0 1 1.75 1.75v17.5a1.75 1.75 0 0 1-1.75 1.75H3.25a1.75 1.75 0 0 1-1.75-1.75V3.25A1.75 1.75 0 0 1 3.25 1.5ZM6.6 4.4a1.86 1.86 0 1 0 0 3.72 1.86 1.86 0 0 0 0-3.72ZM5 9.4v10h3.15v-10ZM10.15 9.4v10h3.14v-4.95c0-1.33.25-2.62 1.91-2.62 1.63 0 1.66 1.53 1.66 2.7v4.87H20v-5.5c0-2.71-.58-4.77-3.72-4.77a3.31 3.31 0 0 0-3 1.65h-.04V9.4Z"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M7 7v14M17 7v14"/></symbol>
+  <symbol id="degree" viewBox="0 0 24 24"><path d="M1 9 12 4l11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8ZM14 3v5h5M8 12h8M8 16h6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="ahead" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="photos" viewBox="0 0 24 24"><rect x="5.5" y="3" width="16" height="15" rx="2.5"/><circle cx="11" cy="8" r="1.4"/><path d="m6 16 4-4 3 3 4-5 4 4M2 7v11a3 3 0 0 0 3 3h13"/></symbol>
+  <symbol id="blocks" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="cells" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 8zm-11 10L21 3"/></symbol>
+  <symbol id="dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" pathLength="8" stroke-width="4" stroke-dasharray=".67 .33" stroke-linecap="butt"/><circle cx="12" cy="12" r="2"/></symbol>
+</svg>
+<header>
+  <div class="wrap nav-row">
+    <a class="brand" href="#overview" aria-label="Venkata Subbarao home"><img src="mark.svg" width="35" height="35" alt=""><span>VS<span>.</span></span></a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Cloud Skills</a>
+      <a href="#journey">Learning Journey</a>
+      <a href="#labs">Labs</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-button" id="find" aria-label="Search portfolio" title="Search portfolio (Ctrl or ⌘ K)" aria-haspopup="dialog"><svg class="icon"><use href="#search"/></svg></button>
+      <button class="icon-button" id="theme" aria-label="Switch to dark mode"><svg class="icon"><use href="#moon"/></svg></button>
+      <a href="#contact" class="talk">Let’s talk</a>
+      <button id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navigation" class="icon-button"><svg class="icon"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+  <div class="reading-line" aria-hidden="true"></div>
+</header>
+<main id="main">
+  <section id="overview">
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="status"><span class="available">2026 CSE Graduate · Open to work</span><span class="location"><svg class="icon"><use href="#pin"/></svg>Vijayawada, India</span></div>
+        <h1>Hi, I’m <span class="name">Venkata Subbarao</span>.</h1>
+        <div class="role-line">
+          <div class="role" aria-hidden="true"><span>Multicloud Engineer</span></div>
+          <span class="sr" id="all-roles"></span>
+          <button id="pause-roles" class="icon-button" aria-label="Pause role animation" title="Pause role animation"><svg class="icon"><use href="#pause"/></svg></button>
+        </div>
+        <p class="summary">I’m a 2026 Computer Science Engineering graduate focused on multicloud infrastructure and DevOps. I’ve built projects on AWS and completed hands-on labs on Google Cloud (GCP) and Microsoft Azure.</p>
+        <div class="hero-skills" role="group" aria-label="Explore my core skills"></div>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects"><svg class="icon"><use href="#folder"/></svg>View projects</a>
+          <a class="button secondary" href="Venkata-Subbarao-Resume.pdf" download><svg class="icon"><use href="#download"/></svg>Download resume</a>
+          <button class="button preview-link" data-preview="resume" aria-haspopup="dialog" aria-label="Preview resume"><svg class="icon"><use href="#eye"/></svg>Preview resume</button>
+        </div>
+        <div class="hero-paths">
+          <a href="#journey" class="text-link"><svg class="icon"><use href="#cloud"/></svg>Learning journey</a>
+          <div class="social">
+            <a href="https://github.com/VENKATASUBBARAO13" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub"><svg class="icon"><use href="#gh-mark"/></svg></a>
+            <a href="https://www.linkedin.com/in/ventrapragada-venkata-subbarao/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn"><svg class="icon"><use href="#linkedin"/></svg></a>
+            <a href="mailto:venkatasubbarao1305@gmail.com" title="Email me" aria-label="Email me"><svg class="icon"><use href="#mail"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div id="network" role="group" aria-label="Cloud providers and core skills"></div>
+    </div>
+  </section>
+  <section id="about" class="band" aria-label="About me">
+    <div class="wrap about-grid">
+      <div class="bio">
+        <h2>Multicloud &amp; DevOps Engineer.</h2>
+        <p>I'm a 2026 Computer Science Engineering graduate with hands-on experience in AWS, Google Cloud (GCP), and Microsoft Azure, focused on cloud infrastructure, DevOps automation, and containerized application deployments.</p>
+        <p>My technical experience includes Infrastructure as Code using Terraform, CI/CD automation with GitHub Actions and Jenkins, containerization with Docker, Kubernetes orchestration, and GitOps with Argo CD.</p>
+        <p>I've worked on end-to-end cloud projects and multi-cloud hands-on labs covering networking, security, serverless computing, monitoring, and application deployment.</p>
+        <p>I'm passionate about building scalable, reliable, and automated cloud infrastructure, and I'm seeking entry-level opportunities in Cloud Engineering and DevOps.</p>
+        <dl class="milestones" id="about-stats" aria-label="About me in numbers">
+          <div><dt>Cloud Platforms <span>(AWS, GCP &amp; Azure)</span></dt><dd><a href="#skills" aria-label="Explore 3 cloud platforms"><span data-count>3</span></a></dd></div>
+          <div><dt>Multi-Cloud Practice Repositories</dt><dd><a href="#repositories" aria-label="Browse 8 multi-cloud practice repositories"><span data-count>8</span></a></dd></div>
+          <div><dt>Featured Cloud &amp; DevOps Projects</dt><dd><a href="#projects" aria-label="View 7 featured cloud and DevOps projects"><span data-count>7</span></a></dd></div>
+          <div><dt>AWS Services</dt><dd><a href="#skills" aria-label="Explore 18 or more AWS services"><span data-count>18</span>+</a></dd></div>
+          <div><dt>CGPA</dt><dd><span class="sr">8.18</span><span aria-hidden="true" data-count>8.18</span></dd></div>
+          <div><dt>Graduation Year</dt><dd><span class="sr">2026</span><span aria-hidden="true" data-count data-from="2000">2026</span></dd></div>
+        </dl>
+      </div>
+      <div class="workspace">
+        <div id="laptop" aria-hidden="true">
+          <img src="media/laptop.webp" width="1000" height="810" alt="" loading="lazy">
+          <div class="frames"></div>
+          <div class="console"><div class="window"><i></i><i></i><i></i>venkata ~</div><pre></pre></div>
+        </div>
+        <div class="screen-options" role="group" aria-label="Laptop display">
+          <button data-code="profile" aria-pressed="true">Profile</button>
+          <button data-code="stack" aria-pressed="false">Stack</button>
+          <button data-code="roles" aria-pressed="false">Roles</button>
+        </div>
+        <p class="sr" id="screen-text" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section id="experience" class="band">
+    <div class="wrap">
+      <h2>Experience &amp; education</h2>
+      <div class="history">
+        <article>
+          <div class="emblem"><svg class="icon"><use href="#work"/></svg></div>
+          <div><h3>AWS Cloud Intern</h3><p class="org">EWB Tech Academy</p>
+          <p>Connected two VPCs with separate address ranges. I set up routes and security groups, then verified that Amazon Linux 2023 instances could reach each other over private IPs.</p>
+          <button class="text-link" data-preview="internship" aria-haspopup="dialog">View internship certificate</button></div>
+          <span class="date">Sep 2026 – Oct 2026</span>
+        </article>
+        <article>
+          <div class="emblem"><svg class="icon"><use href="#degree"/></svg></div>
+          <div><h3>B.Tech in Computer Science and Engineering</h3><p class="org">Amrita Sai Institute of Science and Technology, Andhra Pradesh</p>
+          <p>8.18/10 CGPA</p>
+          <details class="school"><summary>Earlier education</summary>
+            <p>2020–2022 · Intermediate (MPC), Narayana Junior College, Vijayawada</p>
+            <p>2019–2020 · SSC, S.K.Z.P High School, Srikakulam, Krishna District</p>
+          </details></div>
+          <span class="date">2022 – 2026</span>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="skills" class="band">
+    <div class="wrap">
+      <h2>Multicloud &amp; DevOps skills</h2>
+      <p class="supporting">Choose a skill to see how I used it in AWS projects or hands-on labs on GCP and Azure.</p>
+      <div class="skill-layout">
+        <div id="tech-list"></div>
+        <div id="skill-detail" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+  </section>
+  <section id="journey" class="band">
+    <div class="wrap">
+      <div class="journey-head">
+        <h2>Learning journey</h2>
+        <div class="journey-info"><span id="journey-step"></span><a href="#labs">Skip to labs</a></div>
+      </div>
+      <p class="supporting">From AWS and Kubernetes to Google Cloud and Azure. Scroll or select a milestone.</p>
+      <div class="learning">
+        <div id="chapters" role="group" aria-label="Learning milestones"></div>
+        <div class="lesson">
+          <div class="scene" aria-hidden="true"></div>
+          <div id="lesson-copy" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="labs" class="band" aria-labelledby="lab-title">
+    <div class="wrap lab-pin">
+      <div class="lab-header">
+        <h2 id="lab-title">Hands-on labs</h2>
+        <a class="text-link" href="#projects">Skip to projects</a>
+      </div>
+      <div class="lab-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Cloud labs. Scroll or use the left and right arrow keys.">
+        <div class="lab-rail"></div>
+      </div>
+      <div class="lab-footer">
+        <div class="lab-meter" role="group" aria-label="Select a lab"></div>
+        <div class="lab-buttons">
+          <button class="icon-button" id="prev-lab" aria-label="Previous lab"><svg class="icon"><use href="#back"/></svg></button>
+          <span id="lab-count"></span>
+          <button class="icon-button" id="next-lab" aria-label="Next lab"><svg class="icon"><use href="#ahead"/></svg></button>
+          <button type="button" class="icon-button" id="lab-auto" aria-label="Pause lab slideshow"></button>
+        </div>
+        <span class="lab-hint">Scroll to explore</span>
+        <label class="jump-label"><select id="lab-jump" aria-label="Jump to lab"></select><svg class="icon"><use href="#ahead"/></svg></label>
+        <span class="sr" id="lab-announce" role="status"></span>
+      </div>
+    </div>
+  </section>
+  <section id="projects" class="band">
+    <div class="wrap">
+      <div class="section-top">
+        <h2><span>Selected </span>projects</h2>
+        <div class="mobile-select"><select id="filter-mobile" aria-label="Filter projects"></select></div>
+        <div id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div class="sr" role="status" id="project-status"></div>
+      <div id="showcase" role="region" aria-roledescription="carousel" aria-label="Selected work">
+        <div id="stage" tabindex="0" aria-label="3D project gallery. Scroll down or use the left and right arrows to change projects. Press Enter to explore.">
+          <div class="model-grid"></div>
+          <div id="model"></div>
+          <div id="wheel" inert>
+            <div id="orbit"></div>
+            <div class="hub"><small id="wheel-count"></small><strong id="turn-title"></strong></div>
+          </div>
+        </div>
+        <div class="case-copy">
+          <div id="caption"></div>
+          <div class="index-wrap" hidden><div class="discipline">Project index</div><div id="project-index"></div></div>
+        </div>
+        <div class="controls">
+          <div class="stepper">
+            <button id="previous" aria-label="Previous project" class="icon-button"><svg class="icon"><use href="#back"/></svg></button>
+            <span id="counter"></span>
+            <button id="next" aria-label="Next project" class="icon-button"><svg class="icon"><use href="#ahead"/></svg></button>
+          </div>
+          <div id="strip" role="group" aria-label="Choose project"></div>
+          <span class="wheel-instruction"><svg class="icon" aria-hidden="true"><use href="#ahead"/></svg>Scroll down to explore</span>
+          <button id="wheel-button" aria-expanded="false" aria-controls="wheel project-index"><svg class="icon"><use href="#dial"/></svg><span>Project wheel</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="certifications" class="band">
+    <div class="wrap">
+      <h2>Certifications &amp; coursework</h2>
+      <div class="credentials">
+        <div class="cert-list">
+          <h3>Cloud &amp; professional training</h3>
+          <ul>
+            <li><b class="ms" aria-hidden="true"><i></i></b>Microsoft Azure Fundamentals</li>
+            <li><b class="gcloud" aria-hidden="true">G</b>Google Cloud AI</li>
+            <li><b class="tcs" aria-hidden="true">tcs</b>TCS iON Career Edge — Young Professional</li>
+            <li><b class="gfg" aria-hidden="true">GfG</b>GeeksforGeeks Python Programming</li>
+          </ul>
+        </div>
+        <div class="proof">
+          <h3>Tata job simulations on Forage</h3>
+          <div class="documents">
+            <button data-preview="viz" aria-haspopup="dialog" aria-label="Preview Data Visualisation certificate">
+              <img loading="lazy" src="media/tata-data-visualisation.jpg" alt="" width="3509" height="2480">
+              <strong>Data Visualisation</strong><span>17 June 2026</span>
+            </button>
+            <button data-preview="genai" aria-haspopup="dialog" aria-label="Preview GenAI Powered Data Analytics certificate">
+              <img loading="lazy" src="media/tata-genai-analytics.jpg" alt="" width="3509" height="2480">
+              <strong>GenAI Powered Data Analytics</strong><span>14 June 2026</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="github" class="band">
+    <div class="activity-track">
+      <div class="wrap activity-pin">
+        <div class="git-head"><h2>GitHub activity</h2>
+          <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/VENKATASUBBARAO13"><svg class="icon"><use href="#gh-mark"/></svg>VENKATASUBBARAO13</a>
+        </div>
+        <div class="calendar">
+          <div class="activity-info">
+            <div><h3 id="activity-total"></h3><span id="date-range"></span></div>
+            <div class="view-buttons" role="group" aria-label="Contribution view">
+              <button id="flat" aria-pressed="true" aria-label="2D calendar"><svg class="icon"><use href="#cells"/></svg>2D</button>
+              <button id="sky" aria-pressed="false" aria-label="3D skyline"><svg class="icon"><use href="#blocks"/></svg>3D</button>
+            </div>
+          </div>
+          <div class="canvas-zone">
+            <canvas id="activity" tabindex="0" aria-label="GitHub activity by day. Use arrow keys to inspect each date. Drag to rotate in 3D."></canvas>
+            <div class="day-tip" hidden></div>
+          </div>
+          <div class="legend">
+            <span id="inspector" aria-live="polite"></span>
+            <span class="scale-key">Less<i></i><i></i><i></i><i></i><i></i>More</span>
+          </div>
+        </div>
+        <div class="activity-source"><span id="calendar-source"></span><div><button id="active-days" aria-haspopup="dialog">View active days</button><a href="#repositories">Repositories</a></div></div>
+      </div>
+    </div>
+    <div id="repositories" class="wrap">
+      <div class="git-head"><h3>Repositories</h3>
+        <a class="text-link" href="https://github.com/VENKATASUBBARAO13?tab=repositories" target="_blank" rel="noopener noreferrer">View all on GitHub</a>
+      </div>
+      <div class="repo-filters" role="group" aria-label="Repository type">
+        <button aria-pressed="true">Projects</button><button aria-pressed="false">Practice</button>
+      </div>
+      <div id="repo-files"></div>
+      <button class="text-link" id="more-repos" aria-expanded="false" aria-controls="repo-files"></button>
+    </div>
+  </section>
+  <section id="contact" class="band">
+    <div class="wrap connect">
+      <div class="contact-intro">
+        <h2>Let’s connect.</h2>
+        <p>I’m open to junior roles in cloud engineering, DevOps and cloud support across India.</p>
+      </div>
+      <div class="connect-grid">
+        <div class="contact-points">
+          <div class="contact-line"><svg class="icon"><use href="#mail"/></svg><div><small>Email</small><a href="mailto:venkatasubbarao1305@gmail.com" id="email">venkatasubbarao1305@gmail.com</a></div><button class="icon-button" id="copy-email" title="Copy email" aria-label="Copy email address"><svg class="icon"><use href="#copy"/></svg></button><span role="status" id="copied"></span></div>
+          <a class="contact-line" href="https://github.com/VENKATASUBBARAO13" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#gh-mark"/></svg><div><small>GitHub</small>@VENKATASUBBARAO13</div></a>
+          <a class="contact-line" href="https://www.linkedin.com/in/ventrapragada-venkata-subbarao/" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#linkedin"/></svg><div><small>LinkedIn</small>Ventrapragada Venkata Subbarao</div></a>
+          <div class="contact-line"><svg class="icon"><use href="#pin"/></svg><div><small>Location</small>Vijayawada, Andhra Pradesh, India</div></div>
+          <div class="contact-extras"><a class="text-link" href="Venkata-Subbarao-Resume.pdf" download><svg class="icon"><use href="#download"/></svg>Resume</a><a class="text-link" href="https://www.linkedin.com/in/ventrapragada-venkata-subbarao/recent-activity/all/" target="_blank" rel="noopener noreferrer">LinkedIn posts</a></div>
+        </div>
+        <form id="message-form">
+          <label>Name<input name="sender" maxlength="80" required autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input name="reply" type="email" maxlength="160" required autocomplete="email" placeholder="you@company.com"></label>
+          <label class="wide">Message<textarea name="body" required rows="5" maxlength="1800" placeholder="Tell me about the role or project…"></textarea></label>
+          <div class="wide send-row"><button type="submit" class="button primary"><svg class="icon"><use href="#send"/></svg>Open email app</button><button type="button" class="text-link" id="copy-note">Copy message</button></div>
+          <p id="draft-status" class="wide" role="status">Review and send the draft in your email app.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Venkata Subbarao Ventrapragada</span><button type="button" id="effects" aria-pressed="true">Robot &amp; cursor trail</button><a href="#overview">Back to top</a></div></footer>
+<dialog id="project" aria-labelledby="project-title">
+  <button id="close" aria-label="Close project" class="icon-button" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+  <div id="project-content"></div>
+</dialog>
+<dialog id="days-dialog" aria-labelledby="days-title"><div class="shots-head"><h2 id="days-title">GitHub activity</h2><button class="icon-button" autofocus aria-label="Close active days"><svg class="icon"><use href="#cross"/></svg></button></div><table><thead><tr><th scope="col">Active date</th><th scope="col">Contributions</th></tr></thead><tbody></tbody></table></dialog>
+<dialog id="screens" aria-labelledby="shots-title">
+  <div class="shots-head"><h2 id="shots-title"></h2><button aria-label="Close screenshots" class="icon-button" autofocus><svg class="icon"><use href="#cross"/></svg></button></div>
+  <div class="film"><div class="reel"></div></div>
+  <div class="frame-controls">
+    <button aria-label="Previous screenshot" class="icon-button"><svg class="icon"><use href="#back"/></svg></button>
+    <div class="frame-caption" role="status"></div>
+    <button aria-label="Next screenshot" class="icon-button"><svg class="icon"><use href="#ahead"/></svg></button>
+  </div>
+  <div class="frame-picker" aria-label="Screenshot thumbnails" role="group"></div>
+</dialog>
+<dialog id="preview" aria-labelledby="preview-title">
+  <div class="preview-head">
+    <h2 id="preview-title"></h2>
+    <a class="button small primary" id="save-file" download><svg class="icon"><use href="#download"/></svg>Download</a>
+    <button id="dismiss" aria-label="Close preview" class="icon-button" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+  </div>
+  <button id="zoom" aria-label="Zoom in" aria-pressed="false"><img id="sheet" alt=""></button>
+</dialog>
+<a id="back-top" href="#overview" aria-label="Back to top" title="Back to top" inert><svg class="icon"><use href="#up"/></svg></a>
+<dialog id="finder" aria-label="Search portfolio">
+  <div class="search-box">
+    <svg class="icon"><use href="#search"/></svg>
+    <input type="search" placeholder="Search projects, skills and sections" aria-label="Search projects, skills and sections" autocomplete="off" id="query" autofocus>
+    <button class="icon-button" type="button" aria-label="Close search" id="cancel-search"><svg class="icon"><use href="#cross"/></svg></button>
+  </div>
+  <div id="results"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>404 · Page not found — Venkata Subbarao</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <script>try{if(localStorage.getItem('vs-appearance')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,var(--halo),transparent 55%),var(--hero)}
+    body:before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-position:center;background-size:86px 86px;opacity:.43;mask-image:linear-gradient(#000,transparent 95%)}
+    .brand{margin:clamp(1.2rem,4svh,3rem) auto 0;gap:.34rem}
+    .brand img{width:1.8rem}
+    .brand span span{color:var(--accent)}
+    main{width:min(100%,900px);margin:auto;text-align:center;padding:1.3rem 0 clamp(3rem,11vh,7rem)}
+    .lost{display:block;width:min(100%,125svh,750px);height:auto;margin:0 auto;overflow:visible}
+    .wire{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:7 7;opacity:.66;animation:send 4s linear infinite}
+    .node{fill:var(--cta);stroke:var(--accent);stroke-width:2}
+    .missing{animation:drift 5.2s ease-in-out infinite;filter:drop-shadow(0 14px 17px #001b6425)}
+    .shadow{fill:#285ee7;opacity:.22;filter:blur(8px);animation:breathe 5.2s ease-in-out infinite;transform-origin:center}
+    @keyframes send{to{stroke-dashoffset:-84}}
+    @keyframes drift{50%{transform:translateY(-13px)}}
+    @keyframes breathe{50%{opacity:.1;transform:scaleX(.82)}}
+    h1{font-size:clamp(2.1rem,5.4vw,3.65rem);letter-spacing:-.052em;line-height:1.1;margin:clamp(.6rem,2vh,1.4rem) 0 1rem}
+    p{max-width:31rem;margin:auto;padding:0 1.5rem;color:var(--text);font-size:clamp(1rem,1.7vw,1.14rem);line-height:1.6;text-wrap:balance}
+    .actions{justify-content:center;gap:.86rem;margin:2rem auto 0;flex-wrap:wrap}
+    .button{border-radius:2rem;padding:.7rem 1.32rem}
+    @media(max-width:410px){.button{font-size:.95rem;padding-inline:1rem}.actions{gap:.54rem}}
+    @media(max-height:500px){.brand{margin-top:.85rem}main{padding:.15rem 0 1rem}.lost{width:89svh}h1{font-size:1.9rem;margin:.14rem 0 .5rem}.actions{margin-top:.9rem}}
+  </style>
+</head>
+<body>
+  <a class="brand" href="/" aria-label="Venkata Subbarao home"><img src="/mark.svg" alt="" width="28" height="28"><span>VS<span>.</span></span></a>
+  <main>
+    <svg viewBox="0 0 800 310" class="lost" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="top" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#70cdff"/><stop offset=".45" stop-color="#448dff"/><stop offset="1" stop-color="#2157e6"/></linearGradient>
+        <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2566e9"/><stop offset=".8" stop-color="#164abc"/><stop offset="1" stop-color="#103990"/></linearGradient>
+        <linearGradient id="cloud" x1=".2" y1="0" x2=".45" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#ebf3ff"/><stop offset="1" stop-color="#cbd9f2"/></linearGradient>
+        <linearGradient id="side"><stop stop-color="#abbee0"/><stop offset=".5" stop-color="#95add9"/><stop offset="1" stop-color="#7e9cce"/></linearGradient>
+        <path id="digit" fill-rule="evenodd" d="M81 5Q84 0 91 0H129Q137 0 137 9V110H152Q160 110 160 118V138Q160 146 152 146H137V176Q137 184 129 184H102Q94 184 94 176V146H8Q0 146 0 138V115Q0 111 4 105ZM45 110H94V44Z"/>
+        <g id="four">
+          <g fill="url(#edge)"><use href="#digit" y="12"/><use href="#digit" y="6"/></g>
+          <use href="#digit" fill="url(#top)" stroke="#8bbeff" stroke-width="1.6" stroke-linejoin="round"/>
+        </g>
+        <path id="puff" d="M-78 64C-157 64-154-41-79-41C-48-124 56-117 79-41C158-41 157 64 78 64Z"/>
+      </defs>
+      <path class="wire" d="M31 194H88L222 62H304L350 108M769 122H718L588 252H492L447 208"/>
+      <path class="wire" d="M68 95H105M255 248H303L335 216M471 72L494 49H552M680 222H745"/>
+      <g class="node"><circle cx="31" cy="194" r="5"/><circle cx="769" cy="122" r="5"/><circle cx="68" cy="95" r="4"/><circle cx="745" cy="222" r="4"/><circle cx="303" cy="248" r="4"/><circle cx="494" cy="49" r="4"/></g>
+      <g stroke="var(--accent)" opacity=".7" stroke-width="2.5"><path d="M100 254h14m-7-7v14M680 67h14m-7-7v14M263 102h12m-6-6v12M523 197h12m-6-6v12"/></g>
+      <ellipse class="shadow" cx="400" cy="262" rx="118" ry="13"/>
+      <use href="#four" x="92" y="56"/><use href="#four" x="546" y="56"/>
+      <g transform="translate(400 166)">
+        <g class="missing">
+          <use href="#puff" y="12" fill="url(#side)"/><use href="#puff" y="6" fill="url(#side)"/>
+          <use href="#puff" fill="url(#cloud)" stroke="#fff" stroke-width="2"/>
+          <g fill="none" stroke="url(#edge)" stroke-linecap="round" stroke-width="12">
+            <path d="M-49-16Q0-58 49-16M-31 3Q0-24 31 3M-13 21Q0 9 13 21"/>
+          </g>
+          <circle r="6.7" cy="36" fill="#2053bc"/>
+          <path d="M-48-52L45 40" stroke="#e3efff" stroke-width="24" stroke-linecap="round"/>
+          <path d="M-48-52L45 40" stroke="#2d69e5" stroke-width="11" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+    <h1><span class="sr">404 · </span>Page not found</h1>
+    <p>This address doesn’t lead to a page in my portfolio. Try the homepage or explore my cloud projects.</p>
+    <div class="actions">
+      <a class="button primary" href="/">Back to home</a>
+      <a class="button secondary" href="/#projects">View projects</a>
+    </div>
+  </main>
+</body>
+</html>
